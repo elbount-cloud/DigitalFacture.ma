@@ -8,3 +8,202 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface AuthUser {
+  id: string;
+  email?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  profileImageUrl?: string | null;
+}
+
+export interface GetCurrentAuthUserResponse {
+  user: AuthUser | null;
+}
+
+export interface ExchangeMobileAuthorizationCodeBody {
+  code: string;
+  code_verifier: string;
+  redirect_uri: string;
+  state: string;
+  nonce?: string | null;
+}
+
+export interface ExchangeMobileAuthorizationCodeResponse {
+  token: string;
+}
+
+export interface LogoutMobileSessionResponse {
+  success: boolean;
+}
+
+export interface InvoiceItem {
+  id?: number;
+  description: string;
+  quantity: string;
+  unitPriceHt: string;
+  tvaRate: string;
+  totalHt: string;
+  totalTtc: string;
+}
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus];
+
+export const InvoiceStatus = {
+  draft: "draft",
+  sent: "sent",
+  paid: "paid",
+  cancelled: "cancelled",
+} as const;
+
+export interface Invoice {
+  id: number;
+  invoiceNumber: string;
+  clientName: string;
+  clientEmail?: string | null;
+  clientAddress?: string | null;
+  clientIce?: string | null;
+  clientIf?: string | null;
+  status: InvoiceStatus;
+  issueDate: string;
+  dueDate?: string | null;
+  notes?: string | null;
+  totalHt: string;
+  totalTva: string;
+  totalTtc: string;
+  createdAt: string;
+  items: InvoiceItem[];
+}
+
+export interface InvoiceItemInput {
+  description: string;
+  quantity: number;
+  unitPriceHt: number;
+  tvaRate: number;
+}
+
+export interface CreateInvoiceBody {
+  clientName: string;
+  clientEmail?: string | null;
+  clientAddress?: string | null;
+  clientIce?: string | null;
+  clientIf?: string | null;
+  issueDate: string;
+  dueDate?: string | null;
+  notes?: string | null;
+  items: InvoiceItemInput[];
+}
+
+export type UpdateInvoiceBodyStatus =
+  (typeof UpdateInvoiceBodyStatus)[keyof typeof UpdateInvoiceBodyStatus];
+
+export const UpdateInvoiceBodyStatus = {
+  draft: "draft",
+  sent: "sent",
+  paid: "paid",
+  cancelled: "cancelled",
+} as const;
+
+export interface UpdateInvoiceBody {
+  clientName?: string;
+  clientEmail?: string | null;
+  clientAddress?: string | null;
+  clientIce?: string | null;
+  clientIf?: string | null;
+  status?: UpdateInvoiceBodyStatus;
+  issueDate?: string;
+  dueDate?: string | null;
+  notes?: string | null;
+  items?: InvoiceItemInput[];
+}
+
+export interface InvoiceResponse {
+  invoice: Invoice;
+}
+
+export interface InvoiceListResponse {
+  invoices: Invoice[];
+}
+
+export interface DeleteResponse {
+  success: boolean;
+}
+
+export interface DailyTracker {
+  id: number;
+  date: string;
+  revenueCollected?: string | null;
+  invoicesSent?: number | null;
+  clientsCalled?: number | null;
+  tasksCompleted?: number | null;
+  hoursWorked?: string | null;
+  notes?: string | null;
+}
+
+export interface UpsertTrackerBody {
+  date: string;
+  revenueCollected?: number | null;
+  invoicesSent?: number | null;
+  clientsCalled?: number | null;
+  tasksCompleted?: number | null;
+  hoursWorked?: number | null;
+  notes?: string | null;
+}
+
+export interface TrackerResponse {
+  tracker: DailyTracker | null;
+}
+
+export interface TrackerListResponse {
+  trackers: DailyTracker[];
+}
+
+export type DailyCheckinType =
+  (typeof DailyCheckinType)[keyof typeof DailyCheckinType];
+
+export const DailyCheckinType = {
+  morning: "morning",
+  evening: "evening",
+} as const;
+
+export interface DailyCheckin {
+  id: number;
+  date: string;
+  type: DailyCheckinType;
+  mood?: number | null;
+  morningGoals?: string[] | null;
+  eveningReview?: string | null;
+  goalsCompleted?: boolean[] | null;
+  wins?: string | null;
+  blockers?: string | null;
+  tomorrowPriority?: string | null;
+  createdAt: string;
+}
+
+export type CreateCheckinBodyType =
+  (typeof CreateCheckinBodyType)[keyof typeof CreateCheckinBodyType];
+
+export const CreateCheckinBodyType = {
+  morning: "morning",
+  evening: "evening",
+} as const;
+
+export interface CreateCheckinBody {
+  date: string;
+  type: CreateCheckinBodyType;
+  mood?: number | null;
+  morningGoals?: string[] | null;
+  eveningReview?: string | null;
+  goalsCompleted?: boolean[] | null;
+  wins?: string | null;
+  blockers?: string | null;
+  tomorrowPriority?: string | null;
+}
+
+export interface CheckinResponse {
+  checkin: DailyCheckin;
+}
+
+export interface CheckinListResponse {
+  checkins: DailyCheckin[];
+}

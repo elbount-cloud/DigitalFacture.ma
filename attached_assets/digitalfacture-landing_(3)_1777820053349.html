@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  SAAS STUDIO — LUXURY BOILERPLATE v3.0                       ║
+║  Project  : DigitalFacture.ma                                ║
+║  Reuse    : Change CONFIG block below + swap --brand-* vars  ║
+║  Supports : LuxeGestion.ma · Salaris.ma · any future SaaS    ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="fr" dir="ltr" data-theme="dark" data-lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DigitalFacture.ma — Facturation automatisée pour entrepreneurs marocains</title>
+<meta name="description" content="Générez, envoyez et suivez vos factures en 90 secondes. Conforme DGI. TVA automatique. WhatsApp intégré."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<!-- FR: DM Sans | AR: Noto Sans Arabic (premium, harmonized) -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+/* ════════════════════════════════════════════════════════════
+   BOILERPLATE CORE — Do not edit unless building a new brand
+   To reuse: override --brand-* variables in your project file
+   ════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Brand tokens (swap for new projects) ── */
+  --brand-gold:        #C8A96E;
+  --brand-gold-light:  #E2C992;
+  --brand-gold-pale:   #F0E4C8;
+  --brand-navy:        #0A1628;
+  --brand-navy-mid:    #1A2E4A;
+  --brand-navy-light:  #243D5C;
+
+  /* ── Typography ── */
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --serif-disp: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --sans:       'DM Sans', system-ui, sans-serif;
+  --sans-ui:    'Inter', 'DM Sans', system-ui, sans-serif;   /* invoice + UI numbers */
+  --sans-ar:    'Noto Sans Arabic', 'DM Sans', system-ui, sans-serif;
+
+  /* ── Shorthand aliases ── */
+  --gold:       var(--brand-gold);
+  --gold-light: var(--brand-gold-light);
+  --gold-pale:  var(--brand-gold-pale);
+}
+
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --bg:             #0A1628;
+  --bg-mid:         #1A2E4A;
+  --surface:        #111E30;
+  --border:         rgba(200,169,110,0.13);
+  --border-strong:  rgba(200,169,110,0.30);
+  --text-1:         rgba(245,243,239,0.92);
+  --text-2:         rgba(245,243,239,0.50);
+  --text-3:         rgba(245,243,239,0.26);
+  --inv-bg:         #F5F3EF;
+  --inv-text:       #0A1628;
+  --inv-muted:      rgba(10,22,40,0.42);
+  --inv-border:     #E6E2D8;
+  --grid-line:      rgba(200,169,110,0.032);
+  --nav-bg:         rgba(10,22,40,0.93);
+  --strip-bg:       rgba(26,46,74,0.25);
+  --feat-bg:        #0A1628;
+  --feat-hover:     rgba(26,46,74,0.82);
+  --card-bg:        rgba(26,46,74,0.36);
+  --card-featured:  rgba(36,61,92,0.55);
+  --input-bg:       rgba(26,46,74,0.6);
+  --tog-track:      #1A2E4A;
+  --tog-thumb:      #C8A96E;
+  --glow-a:         rgba(200,169,110,0.07);
+  --glow-b:         rgba(26,46,74,0.8);
+  --ok:             #1E8A4C;
+  --app-card:       rgba(20,36,60,0.7);
+}
+
+/* ── Light theme ── */
+[data-theme="light"] {
+  --bg:             #F9F9F7;
+  --bg-mid:         #F1EEE7;
+  --surface:        #FFFFFF;
+  --border:         rgba(10,22,40,0.08);
+  --border-strong:  rgba(200,169,110,0.46);
+  --text-1:         #0A1628;
+  --text-2:         rgba(10,22,40,0.52);
+  --text-3:         rgba(10,22,40,0.28);
+  --inv-bg:         #FFFFFF;
+  --inv-text:       #0A1628;
+  --inv-muted:      rgba(10,22,40,0.40);
+  --inv-border:     #EAE6DC;
+  --grid-line:      rgba(10,22,40,0.022);
+  --nav-bg:         rgba(249,249,247,0.94);
+  --strip-bg:       rgba(241,238,231,0.65);
+  --feat-bg:        #F9F9F7;
+  --feat-hover:     rgba(241,238,231,0.92);
+  --card-bg:        rgba(255,255,255,0.82);
+  --card-featured:  #FFFFFF;
+  --input-bg:       rgba(255,255,255,0.88);
+  --tog-track:      #E9E5DC;
+  --tog-thumb:      #0A1628;
+  --glow-a:         rgba(200,169,110,0.08);
+  --glow-b:         rgba(241,238,231,0.55);
+  --ok:             #1E7A42;
+  --app-card:       rgba(255,255,255,0.85);
+}
+
+/* ════════════════════════════════════════════════════════════
+   BASE
+   ════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-1);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* Arabic font override when RTL */
+[dir="rtl"] body,
+[dir="rtl"] .nav-logo,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+[dir="rtl"] p, [dir="rtl"] span, [dir="rtl"] li,
+[dir="rtl"] button, [dir="rtl"] input {
+  font-family: var(--sans-ar);
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] .hero-title,
+[dir="rtl"] .section-title,
+[dir="rtl"] .wl-title,
+[dir="rtl"] .waitlist-title {
+  font-family: var(--sans-ar);
+  font-style: normal;
+}
+[dir="rtl"] .hero-title em,
+[dir="rtl"] .section-title em,
+[dir="rtl"] .wl-title em { font-style: normal; }
+
+/* RTL layout flips */
+[dir="rtl"] nav        { flex-direction: row-reverse; }
+[dir="rtl"] .nav-right { flex-direction: row-reverse; }
+[dir="rtl"] .hero-badge { flex-direction: row-reverse; }
+[dir="rtl"] .hero-actions { flex-direction: row-reverse; }
+[dir="rtl"] .conf-item { flex-direction: row-reverse; }
+[dir="rtl"] .feat-card { text-align: right; }
+[dir="rtl"] .price-card { text-align: right; }
+[dir="rtl"] .plan-feats li { padding-left: 0; padding-right: 16px; }
+[dir="rtl"] .plan-feats li::before { left: auto; right: 0; }
+[dir="rtl"] .inv-row  { flex-direction: row-reverse; }
+[dir="rtl"] .inv-footnote { flex-direction: row-reverse; }
+[dir="rtl"] .wl-form { flex-direction: row-reverse; }
+[dir="rtl"] footer { flex-direction: row-reverse; }
+[dir="rtl"] .app-section .app-content { flex-direction: row-reverse; }
+[dir="rtl"] .app-badges { flex-direction: row-reverse; }
+[dir="rtl"] .compare-row { flex-direction: row-reverse; }
+[dir="rtl"] .inv-label::after { margin-right: 0; margin-left: auto; }
+[dir="rtl"] .section-sub { text-align: right; }
+
+/* ════════════════════════════════════════════════════════════
+   TOGGLE CONTROLS (Theme + Language)
+   ════════════════════════════════════════════════════════════ */
+.ctrl-group { display: flex; align-items: center; gap: 16px; }
+
+.theme-toggle {
+  display: flex; align-items: center; gap: 7px;
+  background: none; border: none; cursor: pointer; padding: 0;
+}
+.t-track {
+  width: 40px; height: 21px; background: var(--tog-track);
+  border: 0.5px solid var(--border-strong); border-radius: 11px;
+  position: relative; transition: background 0.3s; flex-shrink: 0;
+}
+.t-thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--tog-thumb);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s;
+}
+[data-theme="light"] .t-thumb { transform: translateX(19px); }
+.t-lbl {
+  font-size: 10px; color: var(--text-3); letter-spacing: 0.07em;
+  text-transform: uppercase; user-select: none; min-width: 30px;
+}
+
+.lang-toggle {
+  display: flex; align-items: center;
+  border: 0.5px solid var(--border-strong); border-radius: 3px;
+  overflow: hidden; background: none;
+}
+.lang-btn {
+  padding: 5px 10px; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  border: none; background: transparent; color: var(--text-3);
+  transition: background 0.2s, color 0.2s; font-family: var(--sans);
+}
+.lang-btn.active { background: var(--gold); color: #0A1628; }
+.lang-btn:not(.active):hover { color: var(--gold); }
+
+/* ════════════════════════════════════════════════════════════
+   NAV
+   ════════════════════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  transition: backdrop-filter 0.3s, background 0.3s, border-color 0.3s;
+}
+nav.scrolled {
+  backdrop-filter: blur(20px);
+  background: var(--nav-bg);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif); font-size: 19px; font-weight: 600;
+  color: var(--text-1); text-decoration: none; letter-spacing: 0.01em;
+  transition: color 0.3s; white-space: nowrap;
+}
+[dir="rtl"] .nav-logo { font-family: var(--sans-ar); font-weight: 500; }
+.nav-logo span { color: var(--gold); }
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+.nav-links a {
+  color: var(--text-2); text-decoration: none; font-size: 13px;
+  font-weight: 400; letter-spacing: 0.03em; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-cta {
+  background: var(--gold); color: #0A1628; border: none;
+  padding: 9px 20px; border-radius: 3px; font-family: var(--sans);
+  font-size: 11px; font-weight: 500; cursor: pointer;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  transition: background 0.2s, transform 0.15s; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ════════════════════════════════════════════════════════════
+   HERO
+   ════════════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 120px 48px 80px; position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, var(--glow-a) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, var(--glow-b) 0%, transparent 70%);
+  transition: background 0.4s;
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+}
+.hero-content {
+  max-width: 900px; width: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0.5px solid var(--border-strong); border-radius: 100px;
+  padding: 6px 18px; font-size: 11px; color: var(--gold-light);
+  letter-spacing: 0.10em; text-transform: uppercase; margin-bottom: 36px;
+  background: rgba(200,169,110,0.05); animation: fadeUp 0.8s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px; background: var(--ok); border-radius: 50%;
+  animation: pulse 2.5s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7.5vw, 84px); font-weight: 500;
+  line-height: 1.04; color: var(--text-1); letter-spacing: -0.02em;
+  margin-bottom: 12px; animation: fadeUp 0.8s ease 0.1s both; transition: color 0.3s;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-subtitle {
+  font-family: var(--serif); font-size: clamp(16px,2.5vw,23px);
+  font-weight: 400; color: var(--text-2); margin-bottom: 22px;
+  font-style: italic; animation: fadeUp 0.8s ease 0.2s both; transition: color 0.3s;
+}
+.hero-desc {
+  font-size: 15px; font-weight: 300; color: var(--text-2);
+  max-width: 520px; line-height: 1.82; margin-bottom: 48px;
+  animation: fadeUp 0.8s ease 0.3s both; transition: color 0.3s;
+}
+.hero-actions {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 72px;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.btn-primary {
+  background: var(--gold); color: #0A1628; border: none;
+  padding: 14px 32px; border-radius: 3px; font-family: var(--sans);
+  font-size: 13px; font-weight: 500; cursor: pointer; letter-spacing: 0.04em;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,169,110,0.20); }
+.btn-ghost {
+  background: transparent; color: var(--text-2); border: 0.5px solid var(--border);
+  padding: 14px 32px; border-radius: 3px; font-family: var(--sans);
+  font-size: 13px; font-weight: 400; cursor: pointer; letter-spacing: 0.04em;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--border-strong); color: var(--gold-light); }
+
+.hero-stats {
+  display: flex; align-items: center;
+  gap: 0;                               /* gaps handled by padding for pixel-perfect symmetry */
+  animation: fadeUp 0.8s ease 0.5s both;
+  border-top: 0.5px solid var(--border); padding-top: 34px;
+}
+.stat {
+  text-align: center;
+  padding: 0 40px;                      /* equal horizontal breathing room on every stat */
+  display: flex; flex-direction: column; align-items: center;
+}
+.stat-num {
+  font-family: var(--sans); font-size: 30px; font-weight: 300;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;   /* bank-grade column alignment */
+  display: block; transition: color 0.3s;
+  line-height: 1;
+}
+.stat-num strong { font-weight: 500; }
+.stat-num sup { font-size: 14px; color: var(--gold); vertical-align: 0.5em; font-weight: 300; margin-left: 1px; }
+.stat-label {
+  font-size: 10px; color: var(--text-3);
+  letter-spacing: 0.09em; text-transform: uppercase;
+  display: block; margin-top: 6px; white-space: nowrap;
+}
+.stat-divider { width: 0.5px; height: 34px; background: var(--border); flex-shrink: 0; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* ════════════════════════════════════════════════════════════
+   INVOICE PREVIEW
+   ════════════════════════════════════════════════════════════ */
+.preview-section {
+  padding: 0 48px 110px; display: flex; justify-content: center; position: relative;
+}
+.preview-wrap { position: relative; max-width: 640px; width: 100%; }
+.preview-glow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 560px; height: 260px;
+  background: radial-gradient(ellipse, rgba(200,169,110,0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+.invoice-card {
+  background: var(--inv-bg); color: var(--inv-text); border-radius: 10px;
+  padding: 34px 42px; position: relative; z-index: 1;
+  box-shadow: 0 0 0 0.5px rgba(200,169,110,0.22), 0 40px 80px rgba(0,0,0,0.24), 0 80px 160px rgba(0,0,0,0.12);
+  transform: perspective(1400px) rotateX(1.5deg); transition: background 0.3s;
+}
+.inv-label {
+  font-family: var(--sans-ui); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--gold); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+/* ── Invoice brand header ── */
+.inv-brand {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 24px; padding-bottom: 20px; border-bottom: 0.5px solid var(--inv-border);
+}
+.inv-brand-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px; font-weight: 600; color: var(--inv-text);
+  letter-spacing: -0.01em; line-height: 1.1;
+}
+.inv-brand-logo span { color: var(--gold); }
+.inv-brand-tagline {
+  font-family: var(--sans-ui); font-size: 10px; font-weight: 400;
+  color: var(--inv-muted); margin-top: 4px; letter-spacing: 0.03em;
+  font-style: italic;
+}
+.inv-brand-meta {
+  text-align: right; font-family: var(--sans-ui);
+  font-size: 11px; color: var(--inv-muted); font-weight: 400; line-height: 1.6;
+}
+.inv-brand-meta strong { color: var(--inv-text); font-weight: 500; display: block; font-size: 13px; }
+[dir="rtl"] .inv-brand { flex-direction: row-reverse; }
+[dir="rtl"] .inv-brand-meta { text-align: left; }
+.inv-label::after { content:''; flex:1; height:0.5px; background: var(--inv-border); }
+.inv-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.inv-table th {
+  font-family: var(--sans-ui); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--inv-muted); font-weight: 500;
+  text-align: left; padding: 0 8px 10px 0;
+  border-bottom: 0.5px solid var(--inv-border);
+  vertical-align: bottom;
+}
+.inv-table th:first-child { padding-left: 0; }
+.inv-table th:not(:first-child) { text-align: right; padding-right: 0; }
+.inv-table td {
+  font-family: var(--sans-ui); font-size: 13px; color: var(--inv-text);
+  padding: 11px 8px 11px 0;
+  border-bottom: 0.5px solid rgba(230,226,216,0.55);
+  font-weight: 300; vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.inv-table td:first-child { padding-left: 0; }
+.inv-table td:not(:first-child) { text-align: right; padding-right: 0; }
+.inv-table td.desig { font-weight: 400; font-variant-numeric: normal; }
+.inv-table tr:last-child td { border-bottom: none; }
+.tva-pill {
+  display: inline-block; background: rgba(200,169,110,0.10);
+  border: 0.5px solid rgba(200,169,110,0.28); border-radius: 2px;
+  padding: 1px 7px; font-size: 11px; font-weight: 500;
+  font-family: var(--sans-ui); color: #7A5B2A;
+  font-variant-numeric: tabular-nums;
+}
+/* ── RTL table direction overrides ── */
+[dir="rtl"] .inv-table th,
+[dir="rtl"] .inv-table td              { text-align: right; }
+[dir="rtl"] .inv-table th:not(:first-child),
+[dir="rtl"] .inv-table td:not(:first-child) { text-align: left; }
+[dir="rtl"] .inv-table th:first-child,
+[dir="rtl"] .inv-table td:first-child  { padding-right: 0; padding-left: 8px; }
+.inv-totals {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
+  padding-top: 14px; border-top: 0.5px solid var(--inv-border);
+  /* align right edge with table's rightmost column */
+  padding-right: 0;
+}
+[dir="rtl"] .inv-totals { align-items: flex-start; padding-right: unset; padding-left: 0; }
+.inv-row {
+  display: flex; gap: 0; align-items: baseline;
+  font-family: var(--sans); font-size: 12px; color: var(--inv-muted); font-weight: 300;
+  width: 260px;                         /* fixed width keeps label+value columns stable */
+  justify-content: space-between;
+}
+.inv-row .lbl { letter-spacing: 0.02em; font-family: var(--sans-ui); }
+.inv-row .val {
+  text-align: right; font-weight: 400; font-size: 13px;
+  font-family: var(--sans-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  min-width: 110px;
+}
+[dir="rtl"] .inv-row { flex-direction: row-reverse; }
+[dir="rtl"] .inv-row .val { text-align: left; }
+.inv-row.total {
+  font-size: 14px; font-weight: 400; color: var(--inv-text);
+  margin-top: 6px; padding-top: 10px; border-top: 0.5px solid var(--inv-border);
+  width: 260px;
+}
+.inv-row.total .val {
+  font-size: 21px; font-weight: 500;
+  letter-spacing: 0.02em;             /* wider spacing on the hero number */
+  font-variant-numeric: tabular-nums;
+}
+.inv-footnote {
+  margin-top: 16px; padding-top: 14px; border-top: 0.5px solid var(--inv-border);
+  font-family: var(--sans-ui); font-size: 11px; color: var(--inv-muted);
+  font-weight: 400; display: flex; justify-content: space-between;
+}
+.inv-stamp {
+  position: absolute; bottom: 34px; right: 42px;
+  border: 1.5px solid rgba(30,138,76,0.42); color: rgba(30,138,76,0.72);
+  font-family: var(--sans-ui); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 2px; transform: rotate(-3deg);
+}
+[dir="rtl"] .inv-stamp { right: auto; left: 42px; transform: rotate(3deg); }
+
+/* ════════════════════════════════════════════════════════════
+   CONFORMITY STRIP
+   ════════════════════════════════════════════════════════════ */
+.conformity-strip {
+  border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);
+  padding: 20px 48px; display: flex; align-items: center; justify-content: center;
+  gap: 44px; background: var(--strip-bg); transition: background 0.3s;
+}
+.conf-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
+.conf-icon {
+  width: 28px; height: 28px; border: 0.5px solid var(--border-strong);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.conf-item strong { color: var(--text-1); font-weight: 400; }
+
+/* ════════════════════════════════════════════════════════════
+   SECTION BASE
+   ════════════════════════════════════════════════════════════ */
+.section { padding: 96px 48px; max-width: 1100px; margin: 0 auto; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 13px; display: block; }
+.section-title {
+  font-family: var(--serif); font-size: clamp(34px,4.8vw,50px); font-weight: 500;
+  color: var(--text-1); line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 13px; transition: color 0.3s;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-sub { font-size: 15px; font-weight: 300; color: var(--text-2); max-width: 500px; line-height: 1.78; transition: color 0.3s; }
+
+/* ════════════════════════════════════════════════════════════
+   FEATURES
+   ════════════════════════════════════════════════════════════ */
+.features-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; margin-top: 56px;
+  background: var(--border); border: 0.5px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.feat-card {
+  background: var(--feat-bg); padding: 32px 28px;
+  transition: background 0.3s; position: relative; overflow: hidden;
+}
+.feat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg,transparent,rgba(200,169,110,0.38),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.feat-card:hover { background: var(--feat-hover); }
+.feat-card:hover::before { opacity:1; }
+.feat-icon {
+  width: 36px; height: 36px; border: 0.5px solid var(--border-strong); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.feat-title {
+  font-family: var(--serif); font-size: 19px; font-weight: 500;
+  color: var(--text-1); margin-bottom: 8px; transition: color 0.3s;
+}
+[dir="rtl"] .feat-title { font-family: var(--sans-ar); font-size: 17px; }
+.feat-desc { font-size: 13px; font-weight: 300; color: var(--text-2); line-height: 1.75; transition: color 0.3s; }
+.feat-tag {
+  display: inline-block; margin-top: 13px; font-size: 10px; color: var(--gold);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 0.5px solid var(--border-strong); border-radius: 2px; padding: 3px 9px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   APP EXCLUSIVE SECTION
+   ════════════════════════════════════════════════════════════ */
+.app-section {
+  padding: 100px 48px; position: relative; overflow: hidden;
+}
+.app-inner {
+  max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;
+}
+.app-bg-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 100% at 50% 50%, rgba(200,169,110,0.055) 0%, transparent 70%);
+}
+.app-card {
+  background: var(--app-card);
+  border: 0.5px solid var(--border-strong);
+  border-radius: 16px; padding: 56px 64px;
+  display: flex; align-items: center; gap: 64px;
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 0.5px rgba(200,169,110,0.18), inset 0 1px 0 rgba(200,169,110,0.12);
+  transition: background 0.3s;
+}
+.app-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent 5%, rgba(200,169,110,0.5) 40%, rgba(200,169,110,0.7) 50%, rgba(200,169,110,0.5) 60%, transparent 95%);
+}
+.app-text { flex: 1; }
+.app-eyebrow {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold);
+  margin-bottom: 14px; display: block;
+}
+.app-title {
+  font-family: var(--serif); font-size: clamp(30px,3.5vw,44px); font-weight: 500;
+  color: var(--text-1); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px;
+  transition: color 0.3s;
+}
+[dir="rtl"] .app-title { font-family: var(--sans-ar); font-size: clamp(24px,3vw,36px); }
+.app-title em { font-style: italic; color: var(--gold); }
+[dir="rtl"] .app-title em { font-style: normal; }
+.app-desc { font-size: 15px; font-weight: 300; color: var(--text-2); line-height: 1.78; margin-bottom: 28px; max-width: 420px; }
+
+/* Compare row */
+.compare-row {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 32px; border: 0.5px solid var(--border-strong);
+  border-radius: 6px; overflow: hidden; max-width: 380px;
+}
+.compare-item {
+  flex: 1; padding: 12px 16px; text-align: center;
+}
+.compare-item.web { background: rgba(200,169,110,0.04); }
+.compare-item.app { background: rgba(200,169,110,0.12); }
+.compare-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-3); display: block; margin-bottom: 4px; }
+.compare-val { font-family: var(--sans); font-size: 20px; font-weight: 500; color: var(--text-1); display: block; transition: color 0.3s; }
+.compare-item.app .compare-val { color: var(--gold); font-size: 26px; }
+.compare-divider { width: 0.5px; height: 52px; background: var(--border-strong); }
+.compare-arrow { font-size: 16px; color: var(--gold); padding: 0 8px; }
+
+/* Store badges */
+.app-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+.store-badge {
+  display: flex; align-items: center; gap: 10px;
+  border: 0.5px solid var(--border-strong); border-radius: 8px;
+  padding: 11px 18px; background: rgba(200,169,110,0.05);
+  cursor: pointer; text-decoration: none;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.store-badge::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,169,110,0.12), transparent 70%);
+  opacity:0; transition:opacity 0.3s;
+}
+.store-badge:hover { border-color: rgba(200,169,110,0.55); transform: translateY(-2px); }
+.store-badge:hover::before { opacity:1; }
+.store-badge:hover { box-shadow: 0 8px 30px rgba(200,169,110,0.15), 0 0 0 0.5px rgba(200,169,110,0.3); }
+.badge-icon { width: 24px; height: 24px; flex-shrink: 0; }
+.badge-text { display: flex; flex-direction: column; }
+.badge-sub { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+.badge-name { font-size: 14px; font-weight: 500; color: var(--text-1); line-height: 1.2; transition: color 0.3s; }
+
+/* Phone mockup side */
+.app-visual { flex-shrink: 0; width: 200px; position: relative; }
+.phone-wrap {
+  width: 160px; height: 290px; margin: 0 auto; position: relative;
+}
+.phone-frame {
+  width: 100%; height: 100%; border-radius: 28px;
+  border: 1.5px solid rgba(200,169,110,0.35);
+  background: linear-gradient(145deg, #0A1628 0%, #1A2E4A 100%);
+  position: relative; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(200,169,110,0.15), inset 0 1px 0 rgba(200,169,110,0.2);
+}
+[data-theme="light"] .phone-frame { background: linear-gradient(145deg, #F5F3EF 0%, #EAE6DC 100%); }
+.phone-notch {
+  width: 50px; height: 8px; background: rgba(200,169,110,0.2);
+  border-radius: 4px; margin: 12px auto 0;
+}
+.phone-screen {
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px;
+}
+.phone-row {
+  height: 7px; background: rgba(200,169,110,0.12); border-radius: 4px;
+}
+.phone-row.gold { background: rgba(200,169,110,0.4); width: 60%; }
+.phone-row.short { width: 70%; }
+.phone-row.med { width: 85%; }
+.phone-amt {
+  font-family: var(--sans); font-size: 22px; font-weight: 500;
+  color: var(--gold); text-align: center; padding: 10px 0 6px; letter-spacing: -0.03em;
+}
+[data-theme="light"] .phone-amt { color: var(--gold); }
+.phone-label { font-family: var(--sans); font-size: 8px; text-align: center; color: rgba(200,169,110,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-top: -4px; }
+.phone-divider { height: 0.5px; background: rgba(200,169,110,0.15); margin: 4px 0; }
+.phone-cta {
+  margin: 8px 12px 0; background: var(--gold); border-radius: 6px;
+  height: 28px; display: flex; align-items: center; justify-content: center;
+}
+.phone-cta-text { font-family: var(--sans); font-size: 9px; font-weight: 500; color: #0A1628; letter-spacing: 0.06em; text-transform: uppercase; }
+.phone-glow {
+  position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+  width: 140px; height: 60px;
+  background: radial-gradient(ellipse, rgba(200,169,110,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+.free-pill {
+  position: absolute; top: -10px; right: -10px;
+  background: var(--gold); color: #0A1628; border-radius: 100px;
+  font-family: var(--sans); font-size: 9px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px;
+  box-shadow: 0 4px 16px rgba(200,169,110,0.4);
+}
+
+/* ════════════════════════════════════════════════════════════
+   PRICING
+   ════════════════════════════════════════════════════════════ */
+.pricing-section { padding: 96px 48px; text-align: center; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; max-width: 900px; margin: 56px auto 0; }
+.price-card {
+  background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 10px;
+  padding: 32px 24px; text-align: left; position: relative;
+  transition: transform 0.2s, border-color 0.2s, background 0.3s;
+}
+.price-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+.price-card.featured { border-color: var(--border-strong); background: var(--card-featured); }
+.price-popular {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: #0A1628; font-size: 10px; font-weight: 500;
+  letter-spacing: 0.09em; text-transform: uppercase; padding: 3px 14px; border-radius: 100px; white-space: nowrap;
+}
+.plan-name { font-size: 10px; text-transform: uppercase; letter-spacing: 0.11em; color: var(--gold); margin-bottom: 13px; display: block; }
+.plan-price {
+  font-family: var(--sans); font-size: 38px; font-weight: 300;
+  color: var(--text-1); line-height: 1; margin-bottom: 3px;
+  letter-spacing: -0.03em; transition: color 0.3s;
+  font-variant-numeric: tabular-nums;
+}
+.plan-price strong { font-weight: 500; }
+.plan-price sup { font-size: 14px; font-weight: 300; color: var(--text-2); }
+.plan-period { font-size: 12px; color: var(--text-3); margin-bottom: 24px; }
+.plan-feats { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 9px; }
+.plan-feats li {
+  font-size: 13px; font-weight: 300; color: var(--text-1);
+  padding-left: 16px; position: relative; transition: color 0.3s;
+}
+.plan-feats li::before {
+  content:''; position:absolute; left:0; top:7px;
+  width:5px; height:5px; border-radius:50%; background:var(--gold); opacity:0.7;
+}
+.plan-feats li.off { color: var(--text-3); }
+.plan-feats li.off::before { background: var(--text-3); opacity:0.3; }
+.plan-btn {
+  width:100%; padding:11px; border-radius:3px; font-family:var(--sans);
+  font-size:11px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase;
+  cursor:pointer; transition:all 0.2s; border:0.5px solid var(--border-strong);
+  background:transparent; color:var(--text-2);
+}
+.plan-btn:hover { border-color:var(--gold); color:var(--gold); }
+.plan-btn.gold-btn { background:var(--gold); color:#0A1628; border-color:var(--gold); }
+.plan-btn.gold-btn:hover { background:var(--gold-light); }
+
+/* ════════════════════════════════════════════════════════════
+   WAITLIST
+   ════════════════════════════════════════════════════════════ */
+.waitlist-section { padding: 110px 48px; text-align: center; position: relative; overflow: hidden; }
+.waitlist-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%, rgba(200,169,110,0.05) 0%, transparent 70%);
+  pointer-events:none;
+}
+.waitlist-content { position:relative; z-index:1; max-width:540px; margin:0 auto; }
+.wl-title {
+  font-family: var(--serif); font-size: clamp(38px,5.5vw,60px); font-weight: 500;
+  color: var(--text-1); line-height: 1.05; letter-spacing: -0.02em;
+  margin-bottom: 13px; transition: color 0.3s;
+}
+.wl-title em { font-style: italic; color: var(--gold); }
+.wl-sub { font-size: 14px; font-weight: 300; color: var(--text-2); margin-bottom: 38px; line-height: 1.78; transition: color 0.3s; }
+.wl-count {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 26px; font-size: 13px; color: var(--text-2);
+}
+.avatars { display:flex; margin-right:2px; }
+.avatar {
+  width:28px; height:28px; border-radius:50%; border:1.5px solid var(--bg);
+  margin-right:-8px; font-size:10px; font-weight:500;
+  display:flex; align-items:center; justify-content:center; transition:border-color 0.3s;
+}
+.wl-form {
+  display:flex; border:0.5px solid var(--border-strong); border-radius:3px;
+  overflow:hidden; max-width:460px; margin:0 auto 14px;
+}
+.wl-input {
+  flex:1; background:var(--input-bg); border:none; padding:13px 18px;
+  color:var(--text-1); font-family:var(--sans); font-size:14px; outline:none;
+  transition:background 0.3s, color 0.3s;
+}
+.wl-input::placeholder { color:var(--text-3); }
+.wl-btn {
+  background:var(--gold); color:#0A1628; border:none; padding:13px 20px;
+  font-family:var(--sans); font-size:11px; font-weight:500;
+  letter-spacing:0.07em; text-transform:uppercase; cursor:pointer; white-space:nowrap; transition:background 0.2s;
+}
+.wl-btn:hover { background:var(--gold-light); }
+.wl-note { font-size:11px; color:var(--text-3); }
+
+/* ════════════════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════════════════ */
+footer {
+  padding:32px 48px; border-top:0.5px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  transition:border-color 0.3s;
+}
+.footer-logo { font-family:var(--serif); font-size:16px; font-weight:600; color:var(--text-1); text-decoration:none; transition:color 0.3s; }
+.footer-logo span { color:var(--gold); }
+.footer-copy { font-size:12px; color:var(--text-3); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--text-3); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:var(--gold-light); }
+
+/* ════════════════════════════════════════════════════════════
+   GLOBAL CENTERING — all section content centered
+   (nav controls excluded by design)
+   ════════════════════════════════════════════════════════════ */
+
+/* Hero — already centered, reinforce */
+.hero-content { align-items: center; text-align: center; }
+.hero-desc     { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* Section headers — features, pricing, app */
+.section       { text-align: center; }
+.section-label { display: block; text-align: center; }
+.section-title { text-align: center; }
+.section-sub   { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* Features — cards left-align text internally (readability), header centered above */
+.features-grid { margin-left: auto; margin-right: auto; }
+
+/* Conformity strip — already flex center, ensure text */
+.conformity-strip { text-align: center; }
+
+/* App section */
+.app-inner     { text-align: center; }
+.app-text      { text-align: center; }
+.app-desc      { margin-left: auto; margin-right: auto; text-align: center; }
+.app-badges    { justify-content: center; }
+.compare-row   { margin-left: auto; margin-right: auto; }
+
+/* Pricing */
+.pricing-section { text-align: center; }
+.pricing-grid    { margin-left: auto; margin-right: auto; }
+.price-card      { text-align: left; } /* keep card internals left-aligned for scannability */
+
+/* Waitlist */
+.waitlist-content { text-align: center; }
+.wl-count  { justify-content: center; }
+.wl-form   { margin-left: auto; margin-right: auto; }
+.wl-note   { text-align: center; }
+
+/* Invoice totals — keep right-aligned (financial convention) */
+/* Invoice brand header — left/right spread kept */
+
+/* Footer — centered on mobile already via responsive, keep spread on desktop */
+
+/* ════════════════════════════════════════════════════════════
+   REVEAL
+   ════════════════════════════════════════════════════════════ */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════ */
+@media(max-width:900px) {
+  .app-card { flex-direction:column; padding:40px 32px; gap:40px; }
+  .app-visual { width:100%; }
+  .phone-wrap { width:140px; height:260px; }
+}
+@media(max-width:768px) {
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hero,.preview-section,.section,.pricing-section,.app-section,.waitlist-section{padding-left:20px;padding-right:20px}
+  .hero-actions{flex-direction:column;width:100%}
+  .btn-primary,.btn-ghost{width:100%;text-align:center}
+  .hero-stats{gap:16px;flex-wrap:wrap;justify-content:center}
+  .stat-divider{display:none}
+  .features-grid,.pricing-grid{grid-template-columns:1fr}
+  .conformity-strip{flex-direction:column;gap:12px;padding:18px 20px}
+  .wl-form{flex-direction:column;border:none;gap:8px}
+  .wl-input{border:0.5px solid var(--border-strong);border-radius:3px}
+  .wl-btn{border-radius:3px}
+  footer{flex-direction:column;gap:12px;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+  .invoice-card{padding:20px 16px}
+  .inv-stamp{display:none}
+  .app-badges{flex-direction:column}
+  .compare-row{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Digital<span>Facture</span>.ma</a>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features" data-i18n="nav.features">Fonctionnalités</a></li>
+      <li><a href="#app"      data-i18n="nav.app">Application</a></li>
+      <li><a href="#pricing"  data-i18n="nav.pricing">Tarifs</a></li>
+      <li><a href="#waitlist" data-i18n="nav.waitlist">Accès anticipé</a></li>
+    </ul>
+    <div class="ctrl-group">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn"        onclick="setLang('en')">EN</button>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <div class="t-track"><div class="t-thumb"></div></div>
+        <span class="t-lbl" id="tlbl">Clair</span>
+      </button>
+    </div>
+    <a href="#waitlist"><button class="nav-cta" data-i18n="nav.cta">Rejoindre</button></a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span><span data-i18n="hero.badge">Accès anticipé — Places limitées</span></div>
+    <h1 class="hero-title" data-i18n-html="hero.title">Facturation<br/><em>sans friction.</em><br/>Encaissement rapide.</h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">La plateforme pensée pour l'entrepreneur marocain exigeant.</p>
+    <p class="hero-desc" data-i18n="hero.desc">Générez des factures conformes DGI, calculez la TVA automatiquement et envoyez par Email ou WhatsApp — en moins de 90 secondes.</p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn-primary" data-i18n="hero.cta1">Commencer gratuitement →</a>
+      <a href="#features" class="btn-ghost"   data-i18n="hero.cta2">Découvrir la plateforme</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num"><strong>90</strong><sup>s</sup></span><span class="stat-label" data-i18n="hero.stat1">Facture envoyée</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num"><strong>0</strong><sup>%</sup></span><span class="stat-label" data-i18n="hero.stat2">Erreur de TVA</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num"><strong>4</strong><sup>×</sup></span><span class="stat-label" data-i18n="hero.stat3">Paiements plus rapides</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num"><strong>100</strong><sup>%</sup></span><span class="stat-label" data-i18n="hero.stat4">Conforme DGI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INVOICE PREVIEW ══ -->
+<section class="preview-section">
+  <div class="preview-wrap">
+    <div class="preview-glow"></div>
+    <div class="invoice-card">
+      <!-- Invoice brand header -->
+      <div class="inv-brand">
+        <div>
+          <div class="inv-brand-logo">Digital<span>Facture</span>.ma</div>
+          <div class="inv-brand-tagline" data-i18n="inv.tagline">Facturation sans friction. Encaissement rapide.</div>
+        </div>
+        <div class="inv-brand-meta">
+          <strong data-i18n="inv.meta.num">FAC-2025-0047</strong>
+          <span data-i18n="inv.meta.issued">Issued: 28 Apr 2025</span><br/>
+          <span data-i18n="inv.meta.due">Due: 28 May 2025</span>
+        </div>
+      </div>
+      <div class="inv-label" data-i18n="inv.label">Line Items</div>
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th style="width:40%" data-i18n="inv.th.desc">Désignation</th>
+            <th data-i18n="inv.th.qty">Qté</th>
+            <th data-i18n="inv.th.pu">Prix unitaire HT</th>
+            <th data-i18n="inv.th.tva">TVA</th>
+            <th data-i18n="inv.th.ttc">Montant TTC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="desig" data-i18n="inv.r1.desc">Refonte identité visuelle</td>
+            <td>1</td><td>15 000,00</td>
+            <td><span class="tva-pill">20 %</span></td><td>18 000,00</td>
+          </tr>
+          <tr>
+            <td class="desig" data-i18n="inv.r2.desc">Développement site web</td>
+            <td>1</td><td>22 000,00</td>
+            <td><span class="tva-pill">20 %</span></td><td>26 400,00</td>
+          </tr>
+          <tr>
+            <td class="desig" data-i18n="inv.r3.desc">Formation équipe</td>
+            <td>4</td><td>800,00</td>
+            <td><span class="tva-pill">20 %</span></td><td>3 840,00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="inv-totals">
+        <div class="inv-row"><span class="lbl" data-i18n="inv.subtotal">Sous-total HT</span><span class="val">40 200,00 MAD</span></div>
+        <div class="inv-row"><span class="lbl" data-i18n="inv.tva">TVA (20 %)</span><span class="val">8 040,00 MAD</span></div>
+        <div class="inv-row total"><span class="lbl" data-i18n="inv.total">Total TTC</span><span class="val">48 240,00 MAD</span></div>
+      </div>
+      <div class="inv-footnote">
+        <span>ICE 001234567000012 · IF 23456789</span>
+        <span data-i18n="inv.due">Échéance : 28 mai 2025</span>
+      </div>
+      <div class="inv-stamp" data-i18n="inv.stamp">Acquitté</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STRIP ══ -->
+<div class="conformity-strip">
+  <div class="conf-item">
+    <div class="conf-icon">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="10" rx="1.5" stroke="var(--gold)" stroke-width="0.8"/><path d="M4 6.5L6.2 8.5L10 5" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span><strong data-i18n="strip.1a">Conforme DGI</strong> — <span data-i18n="strip.1b">Normes marocaines</span></span>
+  </div>
+  <div class="conf-item">
+    <div class="conf-icon">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="5.5" width="9" height="7" rx="1.2" stroke="var(--gold)" stroke-width="0.8"/><path d="M4.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round"/><circle cx="7" cy="9" r="0.9" fill="var(--gold)"/></svg>
+    </div>
+    <span><strong data-i18n="strip.2a">Données chiffrées</strong> — AES-256 · TLS 1.3</span>
+  </div>
+  <div class="conf-item">
+    <div class="conf-icon">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2.5" y="1.5" width="9" height="11" rx="1.5" stroke="var(--gold)" stroke-width="0.8"/><path d="M4.5 5h5M4.5 7.5h5M4.5 10h3" stroke="var(--gold)" stroke-width="0.7" stroke-linecap="round"/></svg>
+    </div>
+    <span><strong data-i18n="strip.3a">Mobile First</strong> — <span data-i18n="strip.3b">Accessible partout</span></span>
+  </div>
+  <div class="conf-item">
+    <div class="conf-icon">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11.5 9c0 .28-.06.54-.18.77a1.5 1.5 0 0 1-.5.58c-.22.15-.46.23-.7.23-.19 0-.38-.05-.56-.14L7 9 4.44 9.44c-.18.09-.37.14-.56.14-.24 0-.48-.08-.7-.23a1.5 1.5 0 0 1-.5-.58A1.5 1.5 0 0 1 2.5 8V3.8c0-.44.36-.8.8-.8h7.4c.44 0 .8.36.8.8V9z" stroke="var(--gold)" stroke-width="0.8"/><path d="M5 6h4M5 7.6h2.5" stroke="var(--gold)" stroke-width="0.7" stroke-linecap="round"/></svg>
+    </div>
+    <span><strong data-i18n="strip.4a">WhatsApp intégré</strong> — <span data-i18n="strip.4b">Envoi direct</span></span>
+  </div>
+</div>
+
+<!-- ══ FEATURES ══ -->
+<section class="section" id="features">
+  <span class="section-label reveal" data-i18n="feat.label">Fonctionnalités</span>
+  <h2 class="section-title reveal" data-i18n-html="feat.title">Tout ce dont vous avez<br/><em>besoin, rien de plus.</em></h2>
+  <p class="section-sub reveal" data-i18n="feat.sub">Une plateforme conçue pour les professionnels qui valorisent leur temps et leur réputation.</p>
+  <div class="features-grid reveal">
+    <div class="feat-card">
+      <div class="feat-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="var(--gold)" stroke-width="0.8"/><path d="M8 4.5V8l2.5 2.5" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round"/></svg></div>
+      <h3 class="feat-title" data-i18n="feat.1.title">Automatisation totale</h3>
+      <p class="feat-desc"  data-i18n="feat.1.desc">Factures récurrentes, relances programmées, envoi différé. Votre facturation opère avec précision, même en votre absence.</p>
+      <span class="feat-tag" data-i18n="feat.1.tag">Récurrence intelligente</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="var(--gold)" stroke-width="0.8"/><path d="M5 8h6M5 11h4M5 5.5h3" stroke="var(--gold)" stroke-width="0.7" stroke-linecap="round"/></svg></div>
+      <h3 class="feat-title" data-i18n="feat.2.title">TVA marocaine précise</h3>
+      <p class="feat-desc"  data-i18n="feat.2.desc">Taux 20 %, 14 %, 10 % ou 7 % appliqués selon votre activité. Calcul instantané, conformité DGI garantie à chaque émission.</p>
+      <span class="feat-tag" data-i18n="feat.2.tag">Multi-taux</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" stroke="var(--gold)" stroke-width="0.8"/><path d="M4.5 12V8M8 12V6M11.5 12V4" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round"/></svg></div>
+      <h3 class="feat-title" data-i18n="feat.3.title">Tableau de bord analytique</h3>
+      <p class="feat-desc"  data-i18n="feat.3.desc">Visualisation claire des revenus, encours et créances. Lecture instantanée de votre trésorerie, mise à jour en temps réel.</p>
+      <span class="feat-tag" data-i18n="feat.3.tag">Temps réel</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="5.5" r="2.8" stroke="var(--gold)" stroke-width="0.8"/><circle cx="12" cy="5.5" r="2" stroke="var(--gold)" stroke-width="0.7"/><path d="M1.5 13c0-2 2-3.5 5-3.5s5 1.5 5 3.5" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round"/><path d="M12 9c1.5 0 2.5 1 2.5 2.2" stroke="var(--gold)" stroke-width="0.7" stroke-linecap="round"/></svg></div>
+      <h3 class="feat-title" data-i18n="feat.4.title">Gestion de la clientèle</h3>
+      <p class="feat-desc"  data-i18n="feat.4.desc">Répertoire structuré avec ICE, adresse et historique complet. Conversion d'un devis en facture en un seul clic.</p>
+      <span class="feat-tag" data-i18n="feat.4.tag">Devis → Facture</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 12.5L3.5 9.5 8.5 4.5l3.5 3.5-5 4.5H3z" stroke="var(--gold)" stroke-width="0.8" stroke-linejoin="round"/><path d="M7 6L10 9" stroke="var(--gold)" stroke-width="0.7" stroke-linecap="round"/><path d="M12.5 2.5L14 4l-1.5 1.5-1.5-1.5z" stroke="var(--gold)" stroke-width="0.7" stroke-linejoin="round"/></svg></div>
+      <h3 class="feat-title" data-i18n="feat.5.title">Transmission multicanal</h3>
+      <p class="feat-desc"  data-i18n="feat.5.desc">Diffusion par Email ou WhatsApp selon la préférence de vos clients. Lien de paiement intégré à chaque envoi.</p>
+      <span class="feat-tag" data-i18n="feat.5.tag">Email · WhatsApp</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="1.5" width="9" height="12" rx="1.5" stroke="var(--gold)" stroke-width="0.8"/><path d="M5 5.5h4M5 8h4M5 10.5h2.5" stroke="var(--gold)" stroke-width="0.7" stroke-linecap="round"/><path d="M12 8v6" stroke="var(--gold)" stroke-width="0.8" stroke-linecap="round"/><path d="M10 12l2 2 2-2" stroke="var(--gold)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 class="feat-title" data-i18n="feat.6.title">Documents à votre image</h3>
+      <p class="feat-desc"  data-i18n="feat.6.desc">Factures générées avec votre identité visuelle — logo, typographie, couleurs. Un rendu qui reflète le niveau d'exigence de votre activité.</p>
+      <span class="feat-tag" data-i18n="feat.6.tag">Marque blanche</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ APP EXCLUSIVE ══ -->
+<section class="app-section" id="app">
+  <div class="app-bg-glow"></div>
+  <div class="app-inner">
+    <div class="app-card reveal">
+      <div class="app-text">
+        <span class="app-eyebrow" data-i18n="app.eyebrow">Exclusivité Mobile</span>
+        <h2 class="app-title" data-i18n-html="app.title">Passez à la<br/><em>vitesse supérieure.</em></h2>
+        <p class="app-desc" data-i18n="app.desc">Téléchargez l'application et débloquez instantanément 100 factures gratuites. Une offre exclusive, réservée aux utilisateurs mobiles.</p>
+        <div class="compare-row">
+          <div class="compare-item web">
+            <span class="compare-label" data-i18n="app.web.label">Web</span>
+            <span class="compare-val">5<sup style="font-size:12px;color:var(--text-2)"> /mois</sup></span>
+          </div>
+          <div class="compare-divider"></div>
+          <div class="compare-arrow">→</div>
+          <div class="compare-divider"></div>
+          <div class="compare-item app">
+            <span class="compare-label" data-i18n="app.mobile.label">Application Mobile</span>
+            <span class="compare-val">100<sup style="font-size:12px"> /mois</sup></span>
+          </div>
+        </div>
+        <div class="app-badges">
+          <a href="#" class="store-badge">
+            <svg class="badge-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M17.5 12.5c-.01-1.97 1.6-2.93 1.68-2.98-1.03-1.51-2.61-1.71-3.16-1.73-1.32-.13-2.6.78-3.27.78-.68 0-1.71-.76-2.82-.74-1.43.02-2.76.84-3.5 2.12-1.5 2.6-.38 6.45 1.07 8.56.72 1.03 1.57 2.18 2.69 2.14 1.08-.04 1.49-.7 2.79-.7 1.29 0 1.67.7 2.8.68 1.17-.02 1.9-1.04 2.61-2.08a9.2 9.2 0 0 0 1.18-2.4c-.03-.01-2.06-.79-2.07-3.15z" fill="var(--gold)" opacity="0.9"/>
+              <path d="M15.18 6.18c.58-.72 .97-1.71 .86-2.7-.83.04-1.85.56-2.45 1.27-.53.62-.99 1.62-.86 2.57.92.07 1.86-.47 2.45-1.14z" fill="var(--gold)" opacity="0.9"/>
+            </svg>
+            <div class="badge-text">
+              <span class="badge-sub" data-i18n="app.store.ios.sub">Disponible sur</span>
+              <span class="badge-name">App Store</span>
+            </div>
+          </a>
+          <a href="#" class="store-badge">
+            <svg class="badge-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M3.18 23.5c-.4-.22-.68-.65-.68-1.2V1.7c0-.55.28-.98.68-1.2l.1-.05 12.28 12.28v.28L3.28 23.55l-.1-.05z" fill="var(--gold)" opacity="0.6"/>
+              <path d="M19.64 16.85l-4.09-4.09 4.09-4.09 .09.05c1.14.65 1.14 1.7 0 2.34l-4.09 4.09-.09-.05z" fill="var(--gold)" opacity="0.9"/>
+              <path d="M15.55 12.76L3.28 25.03l-.1-.05c-.4-.22-.68-.65-.68-1.2v-.29l12.95-12.02.1.29z" fill="var(--gold)" opacity="0.75"/>
+              <path d="M3.18.5L15.55 12.77l-12.27.01-.1-.05C2.78 12.5 2.5 12.07 2.5 11.52v-10c0-.55.28-.98.68-1.02z" fill="var(--gold)" opacity="0.75"/>
+            </svg>
+            <div class="badge-text">
+              <span class="badge-sub" data-i18n="app.store.android.sub">Disponible sur</span>
+              <span class="badge-name">Google Play</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="app-visual">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-row gold"></div>
+              <div class="phone-row short"></div>
+            </div>
+            <div class="phone-amt">48 240</div>
+            <div class="phone-label" data-i18n="phone.label">Total TTC · MAD</div>
+            <div style="padding:0 12px"><div class="phone-divider"></div></div>
+            <div class="phone-screen" style="margin-top:0">
+              <div class="phone-row med"></div>
+              <div class="phone-row short"></div>
+              <div class="phone-row med"></div>
+            </div>
+            <div class="phone-cta"><span class="phone-cta-text" data-i18n="phone.cta">Envoyer par WhatsApp</span></div>
+          </div>
+          <div class="phone-glow"></div>
+          <div class="free-pill" data-i18n="app.pill">100 Gratuites</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section class="pricing-section" id="pricing">
+  <span class="section-label reveal" data-i18n="pricing.label">Tarification</span>
+  <h2 class="section-title reveal" data-i18n-html="pricing.title">Simple. <em>Transparent.</em> Sans surprise.</h2>
+  <p class="section-sub reveal" style="margin:0 auto" data-i18n="pricing.sub">Aucune commission sur vos factures. Aucun frais variable. Jamais.</p>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <span class="plan-name" data-i18n="plan.1.name">Essentiel</span>
+      <div class="plan-price"><strong>0</strong> <sup>MAD</sup></div>
+      <div class="plan-period" data-i18n="plan.1.period">Gratuit · Sans limite de durée</div>
+      <ul class="plan-feats">
+        <li data-i18n="plan.1.f1">5 factures par mois</li>
+        <li data-i18n="plan.1.f2">2 clients</li>
+        <li data-i18n="plan.1.f3">PDF standard</li>
+        <li data-i18n="plan.1.f4">Envoi par email</li>
+        <li class="off" data-i18n="plan.1.f5">Transmission WhatsApp</li>
+        <li class="off" data-i18n="plan.1.f6">Facturation récurrente</li>
+        <li class="off" data-i18n="plan.1.f7">Export comptable</li>
+      </ul>
+      <button class="plan-btn" data-i18n="plan.1.cta">Commencer gratuitement</button>
+    </div>
+    <div class="price-card featured">
+      <span class="price-popular" data-i18n="plan.2.badge">Recommandé</span>
+      <span class="plan-name" data-i18n="plan.2.name">Professionnel</span>
+      <div class="plan-price"><strong>199</strong> <sup>MAD</sup></div>
+      <div class="plan-period" data-i18n="plan.2.period">par mois · engagement annuel</div>
+      <ul class="plan-feats">
+        <li data-i18n="plan.2.f1">Émissions illimitées</li>
+        <li data-i18n="plan.2.f2">Clients illimités</li>
+        <li data-i18n="plan.2.f3">PDF à votre identité visuelle</li>
+        <li data-i18n="plan.2.f4">Email et WhatsApp</li>
+        <li data-i18n="plan.2.f5">Facturation récurrente</li>
+        <li data-i18n="plan.2.f6">Relances automatiques</li>
+        <li class="off" data-i18n="plan.2.f7">Export comptable</li>
+      </ul>
+      <button class="plan-btn gold-btn" data-i18n="plan.2.cta">Démarrer l'essai offert</button>
+    </div>
+    <div class="price-card">
+      <span class="plan-name" data-i18n="plan.3.name">Entreprise</span>
+      <div class="plan-price"><strong>499</strong> <sup>MAD</sup></div>
+      <div class="plan-period" data-i18n="plan.3.period">par mois · engagement annuel</div>
+      <ul class="plan-feats">
+        <li data-i18n="plan.3.f1">Tout du plan Professionnel</li>
+        <li data-i18n="plan.3.f2">Accès multi-utilisateurs (5)</li>
+        <li data-i18n="plan.3.f3">Export comptable complet</li>
+        <li data-i18n="plan.3.f4">Accès API</li>
+        <li data-i18n="plan.3.f5">Reporting avancé</li>
+        <li data-i18n="plan.3.f6">Assistance prioritaire</li>
+        <li data-i18n="plan.3.f7">Accompagnement dédié</li>
+      </ul>
+      <button class="plan-btn" data-i18n="plan.3.cta">Contacter notre équipe</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WAITLIST ══ -->
+<section class="waitlist-section" id="waitlist">
+  <div class="waitlist-bg"></div>
+  <div class="waitlist-content">
+    <div class="wl-count">
+      <div class="avatars">
+        <div class="avatar" style="background:#C8A96E;color:#0A1628">KA</div>
+        <div class="avatar" style="background:#1A2E4A;color:#C8A96E">SM</div>
+        <div class="avatar" style="background:#243D5C;color:#E2C992">YB</div>
+      </div>
+      <span data-i18n="wl.count">247 professionnels déjà inscrits</span>
+    </div>
+    <h2 class="wl-title reveal" data-i18n-html="wl.title">Prêt à reprendre<br/><em>le contrôle ?</em></h2>
+    <p class="wl-sub reveal" data-i18n="wl.sub">Rejoignez la liste d'accès anticipé. Les 100 premiers inscrits bénéficient de trois mois offerts sur le plan Professionnel.</p>
+    <div class="wl-form reveal">
+      <input type="email" class="wl-input" id="emailInput" data-i18n-ph="wl.ph"/>
+      <button class="wl-btn" onclick="handleSubmit()" data-i18n="wl.btn">Rejoindre →</button>
+    </div>
+    <p class="wl-note reveal" data-i18n="wl.note">Aucune sollicitation commerciale. Désinscription immédiate. Lancement prévu au troisième trimestre 2025.</p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="#" class="footer-logo">Digital<span>Facture</span>.ma</a>
+  <div class="footer-copy" data-i18n="footer.copy">© 2025 DigitalFacture.ma · Casablanca, Maroc</div>
+  <div class="footer-links">
+    <a href="#" data-i18n="footer.privacy">Confidentialité</a>
+    <a href="#" data-i18n="footer.terms">Conditions générales</a>
+    <a href="#" data-i18n="footer.contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   TRANSLATIONS — i18n engine
+   To add a language: add a key to TRANSLATIONS and a lang-btn
+   ════════════════════════════════════════════════════════════ */
+const TRANSLATIONS = {
+  fr: {
+    'nav.features':'Fonctionnalités','nav.app':'Application','nav.pricing':'Tarifs',
+    'nav.waitlist':'Accès anticipé','nav.cta':'Rejoindre',
+    'hero.badge':'Accès anticipé — Places limitées',
+    'hero.title':'Facturation<br/><em>sans friction.</em><br/>Encaissement rapide.',
+    'hero.subtitle':'La plateforme pensée pour l\'entrepreneur marocain exigeant.',
+    'hero.desc':'Générez des factures conformes DGI, calculez la TVA automatiquement et envoyez par Email ou WhatsApp — en moins de 90 secondes.',
+    'hero.cta1':'Commencer gratuitement →','hero.cta2':'Découvrir la plateforme',
+    'hero.stat1':'Facture envoyée','hero.stat2':'Erreur de TVA','hero.stat3':'Paiements plus rapides','hero.stat4':'Conforme DGI',
+    'inv.label':'Aperçu · Facture FAC-2025-0047',
+    'inv.th.desc':'Désignation','inv.th.qty':'Qté','inv.th.pu':'Prix unitaire HT','inv.th.tva':'TVA','inv.th.ttc':'Montant TTC',
+    'inv.r1.desc':'Refonte identité visuelle','inv.r2.desc':'Développement site web','inv.r3.desc':'Formation équipe',
+    'inv.subtotal':'Sous-total HT','inv.tva':'TVA (20 %)','inv.total':'Total TTC','inv.due':'Échéance : 28 mai 2025','inv.stamp':'Acquitté',
+    'strip.1a':'Conforme DGI','strip.1b':'Normes marocaines','strip.2a':'Données chiffrées',
+    'strip.3a':'Mobile First','strip.3b':'Accessible partout','strip.4a':'WhatsApp intégré','strip.4b':'Envoi direct',
+    'feat.label':'Fonctionnalités','feat.title':'Tout ce dont vous avez<br/><em>besoin, rien de plus.</em>',
+    'feat.sub':'Une plateforme conçue pour les professionnels qui valorisent leur temps et leur réputation.',
+    'feat.1.title':'Automatisation totale','feat.1.desc':'Factures récurrentes, relances programmées, envoi différé. Votre facturation opère avec précision, même en votre absence.','feat.1.tag':'Récurrence intelligente',
+    'feat.2.title':'TVA marocaine précise','feat.2.desc':'Taux 20 %, 14 %, 10 % ou 7 % appliqués selon votre activité. Calcul instantané, conformité DGI garantie à chaque émission.','feat.2.tag':'Multi-taux',
+    'feat.3.title':'Tableau de bord analytique','feat.3.desc':'Visualisation claire des revenus, encours et créances. Lecture instantanée de votre trésorerie, mise à jour en temps réel.','feat.3.tag':'Temps réel',
+    'feat.4.title':'Gestion de la clientèle','feat.4.desc':'Répertoire structuré avec ICE, adresse et historique complet. Conversion d\'un devis en facture en un seul clic.','feat.4.tag':'Devis → Facture',
+    'feat.5.title':'Transmission multicanal','feat.5.desc':'Diffusion par Email ou WhatsApp selon la préférence de vos clients. Lien de paiement intégré à chaque envoi.','feat.5.tag':'Email · WhatsApp',
+    'feat.6.title':'Documents à votre image','feat.6.desc':'Factures générées avec votre identité visuelle — logo, typographie, couleurs. Un rendu qui reflète le niveau d\'exigence de votre activité.','feat.6.tag':'Marque blanche',
+    'app.eyebrow':'Exclusivité Mobile','app.title':'Passez à la<br/><em>vitesse supérieure.</em>',
+    'app.desc':'Téléchargez l\'application et débloquez instantanément 100 factures gratuites. Une offre exclusive, réservée aux utilisateurs mobiles.',
+    'app.web.label':'Web','app.mobile.label':'Application Mobile',
+    'app.store.ios.sub':'Disponible sur','app.store.android.sub':'Disponible sur',
+    'app.pill':'100 Gratuites','phone.label':'Total TTC · MAD','phone.cta':'Envoyer par WhatsApp',
+    'pricing.label':'Tarification','pricing.title':'Simple. <em>Transparent.</em> Sans surprise.','pricing.sub':'Aucune commission sur vos factures. Aucun frais variable. Jamais.',
+    'plan.1.name':'Essentiel','plan.1.period':'Gratuit · Sans limite de durée','plan.1.f1':'5 factures par mois','plan.1.f2':'2 clients','plan.1.f3':'PDF standard','plan.1.f4':'Envoi par email','plan.1.f5':'Transmission WhatsApp','plan.1.f6':'Facturation récurrente','plan.1.f7':'Export comptable','plan.1.cta':'Commencer gratuitement',
+    'plan.2.name':'Professionnel','plan.2.badge':'Recommandé','plan.2.period':'par mois · engagement annuel','plan.2.f1':'Émissions illimitées','plan.2.f2':'Clients illimités','plan.2.f3':'PDF à votre identité visuelle','plan.2.f4':'Email et WhatsApp','plan.2.f5':'Facturation récurrente','plan.2.f6':'Relances automatiques','plan.2.f7':'Export comptable','plan.2.cta':'Démarrer l\'essai offert',
+    'plan.3.name':'Entreprise','plan.3.period':'par mois · engagement annuel','plan.3.f1':'Tout du plan Professionnel','plan.3.f2':'Accès multi-utilisateurs (5)','plan.3.f3':'Export comptable complet','plan.3.f4':'Accès API','plan.3.f5':'Reporting avancé','plan.3.f6':'Assistance prioritaire','plan.3.f7':'Accompagnement dédié','plan.3.cta':'Contacter notre équipe',
+    'wl.count':'247 professionnels déjà inscrits','wl.title':'Prêt à reprendre<br/><em>le contrôle ?</em>',
+    'wl.sub':'Rejoignez la liste d\'accès anticipé. Les 100 premiers inscrits bénéficient de trois mois offerts sur le plan Professionnel.',
+    'wl.ph':'votre@email.ma','wl.btn':'Rejoindre →','wl.note':'Aucune sollicitation commerciale. Désinscription immédiate. Lancement prévu au troisième trimestre 2025.',
+    'footer.copy':'© 2025 DigitalFacture.ma · Casablanca, Maroc','footer.privacy':'Confidentialité','footer.terms':'Conditions générales','footer.contact':'Contact',
+    'tlbl.light':'Clair','tlbl.dark':'Sombre',
+    'inv.tagline':'Facturation sans friction. Encaissement rapide.',
+    'inv.label':'Lignes de facturation','inv.meta.num':'FAC-2025-0047',
+    'inv.meta.issued':'Émise le 28 avr. 2025','inv.meta.due':'Échéance : 28 mai 2025',
+    'inv.stamp':'Acquitté'
+  },
+  ar: {
+    'nav.features':'المميزات','nav.app':'التطبيق','nav.pricing':'الأسعار',
+    'nav.waitlist':'وصول مبكر','nav.cta':'انضم الآن',
+    'hero.badge':'وصول مبكر — أماكن محدودة',
+    'hero.title':'فوترة<br/><em>بلا عوائق.</em><br/>تحصيل سريع.',
+    'hero.subtitle':'المنصة المصممة للمقاول المغربي المتطلب.',
+    'hero.desc':'أنشئ فواتير متوافقة مع الـ DGI، واحسب ضريبة القيمة المضافة تلقائياً، وأرسلها عبر البريد الإلكتروني أو واتساب — في أقل من 90 ثانية.',
+    'hero.cta1':'ابدأ مجاناً ←','hero.cta2':'اكتشف المنصة',
+    'hero.stat1':'فاتورة مرسلة','hero.stat2':'خطأ ضريبي','hero.stat3':'تسريع الدفع','hero.stat4':'متوافق مع DGI',
+    'inv.label':'معاينة · فاتورة FAC-2025-0047',
+    'inv.th.desc':'البيان','inv.th.qty':'الكمية','inv.th.pu':'سعر الوحدة خ.ض','inv.th.tva':'الضريبة','inv.th.ttc':'المجموع ش.ض',
+    'inv.r1.desc':'إعادة تصميم الهوية البصرية','inv.r2.desc':'تطوير الموقع الإلكتروني','inv.r3.desc':'تدريب الفريق',
+    'inv.subtotal':'المجموع خ.ض','inv.tva':'ض.ق.م (20 %)','inv.total':'الإجمالي ش.ض','inv.due':'الاستحقاق: 28 مايو 2025','inv.stamp':'مسدّد',
+    'strip.1a':'متوافق مع DGI','strip.1b':'المعايير المغربية','strip.2a':'بيانات مشفرة',
+    'strip.3a':'الجوال أولاً','strip.3b':'متاح في كل مكان','strip.4a':'واتساب مدمج','strip.4b':'إرسال مباشر',
+    'feat.label':'المميزات','feat.title':'كل ما تحتاجه،<br/><em>لا أكثر ولا أقل.</em>',
+    'feat.sub':'منصة مصممة للمحترفين الذين يقدّرون وقتهم وسمعتهم.',
+    'feat.1.title':'أتمتة كاملة','feat.1.desc':'فواتير متكررة، تذكيرات مجدولة، إرسال مؤجل. تعمل فوترتك بدقة حتى في غيابك.','feat.1.tag':'تكرار ذكي',
+    'feat.2.title':'ضريبة القيمة المضافة بدقة','feat.2.desc':'معدلات 20٪ أو 14٪ أو 10٪ أو 7٪ حسب نشاطك. حساب فوري وامتثال كامل لـ DGI في كل إصدار.','feat.2.tag':'متعدد المعدلات',
+    'feat.3.title':'لوحة تحليلات متقدمة','feat.3.desc':'عرض واضح للإيرادات والمستحقات. قراءة فورية لخزينتك تُحدَّث في الوقت الفعلي.','feat.3.tag':'وقت حقيقي',
+    'feat.4.title':'إدارة العملاء','feat.4.desc':'دليل منظم مع ICE والعنوان والسجل الكامل. تحويل العروض إلى فواتير بنقرة واحدة.','feat.4.tag':'عرض → فاتورة',
+    'feat.5.title':'إرسال متعدد القنوات','feat.5.desc':'توزيع عبر البريد الإلكتروني أو واتساب حسب تفضيل عملائك. رابط الدفع مضمَّن في كل إرسال.','feat.5.tag':'بريد · واتساب',
+    'feat.6.title':'وثائق بهويتك البصرية','feat.6.desc':'فواتير بشعارك وخطوطك وألوانك. مظهر يعكس مستوى احترافية نشاطك.','feat.6.tag':'العلامة البيضاء',
+    'app.eyebrow':'حصري للتطبيق','app.title':'انتقل إلى<br/><em>المستوى التالي.</em>',
+    'app.desc':'حمّل التطبيق واحصل فوراً على 100 فاتورة مجانية. عرض حصري للمستخدمين عبر الهاتف.',
+    'app.web.label':'الويب','app.mobile.label':'تطبيق الجوال',
+    'app.store.ios.sub':'متوفر على','app.store.android.sub':'متوفر على',
+    'app.pill':'100 مجاناً','phone.label':'الإجمالي ش.ض · درهم','phone.cta':'إرسال عبر واتساب',
+    'pricing.label':'التسعير','pricing.title':'بسيط. <em>شفاف.</em> بلا مفاجآت.','pricing.sub':'لا عمولات على فواتيرك. لا رسوم متغيرة. أبداً.',
+    'plan.1.name':'أساسي','plan.1.period':'مجاني · بلا حد زمني','plan.1.f1':'5 فواتير شهرياً','plan.1.f2':'عميلان','plan.1.f3':'PDF قياسي','plan.1.f4':'إرسال عبر البريد','plan.1.f5':'إرسال واتساب','plan.1.f6':'فوترة متكررة','plan.1.f7':'تصدير محاسبي','plan.1.cta':'ابدأ مجاناً',
+    'plan.2.name':'احترافي','plan.2.badge':'الأكثر اختياراً','plan.2.period':'شهرياً · اشتراك سنوي','plan.2.f1':'إصدارات غير محدودة','plan.2.f2':'عملاء غير محدودين','plan.2.f3':'PDF بهويتك البصرية','plan.2.f4':'بريد وواتساب','plan.2.f5':'فوترة متكررة','plan.2.f6':'تذكيرات تلقائية','plan.2.f7':'تصدير محاسبي','plan.2.cta':'ابدأ التجربة المجانية',
+    'plan.3.name':'مؤسسي','plan.3.period':'شهرياً · اشتراك سنوي','plan.3.f1':'كل مميزات الاحترافي','plan.3.f2':'وصول متعدد المستخدمين (5)','plan.3.f3':'تصدير محاسبي كامل','plan.3.f4':'وصول API','plan.3.f5':'تقارير متقدمة','plan.3.f6':'دعم أولوية','plan.3.f7':'تأهيل مخصص','plan.3.cta':'تواصل مع فريقنا',
+    'wl.count':'247 محترفاً مسجلون بالفعل','wl.title':'جاهز لاستعادة<br/><em>زمام الأمور؟</em>',
+    'wl.sub':'انضم إلى قائمة الوصول المبكر. أول 100 مسجل يحصلون على ثلاثة أشهر مجانية من الخطة الاحترافية.',
+    'wl.ph':'بريدك@الإلكتروني.ma','wl.btn':'← انضم الآن','wl.note':'لا رسائل ترويجية. إلغاء الاشتراك فوري. الإطلاق المتوقع الربع الثالث 2025.',
+    'footer.copy':'© 2025 DigitalFacture.ma · الدار البيضاء، المغرب','footer.privacy':'الخصوصية','footer.terms':'الشروط العامة','footer.contact':'اتصل بنا',
+    'tlbl.light':'فاتح','tlbl.dark':'داكن',
+    'inv.tagline':'فوترة بلا عوائق. تحصيل سريع.',
+    'inv.label':'بنود الفاتورة','inv.meta.num':'FAC-2025-0047',
+    'inv.meta.issued':'تاريخ الإصدار: 28 أبريل 2025','inv.meta.due':'الاستحقاق: 28 مايو 2025',
+    'inv.stamp':'مسدّد'
+  },
+  en: {
+    'nav.features':'Features','nav.app':'App','nav.pricing':'Pricing',
+    'nav.waitlist':'Early Access','nav.cta':'Join',
+    'hero.badge':'Early Access — Limited Spots',
+    'hero.title':'Invoicing<br/><em>without friction.</em><br/>Faster payments.',
+    'hero.subtitle':'The platform built for the demanding Moroccan entrepreneur.',
+    'hero.desc':'Generate DGI-compliant invoices, calculate VAT automatically, and send via Email or WhatsApp — in under 90 seconds.',
+    'hero.cta1':'Start for free →','hero.cta2':'Explore the platform',
+    'hero.stat1':'Invoice sent','hero.stat2':'VAT error','hero.stat3':'Faster payments','hero.stat4':'DGI compliant',
+    'inv.tagline':'Invoicing without friction. Faster payments.',
+    'inv.label':'Line Items','inv.meta.num':'INV-2025-0047',
+    'inv.meta.issued':'Issued: 28 Apr 2025','inv.meta.due':'Due: 28 May 2025',
+    'inv.th.desc':'Description','inv.th.qty':'Qty','inv.th.pu':'Unit Price (ex. VAT)','inv.th.tva':'VAT','inv.th.ttc':'Amount (inc. VAT)',
+    'inv.r1.desc':'Visual identity redesign','inv.r2.desc':'Website development','inv.r3.desc':'Team training',
+    'inv.subtotal':'Subtotal (ex. VAT)','inv.tva':'VAT (20%)','inv.total':'Total (inc. VAT)',
+    'inv.due':'Due: 28 May 2025','inv.stamp':'Paid',
+    'strip.1a':'DGI Compliant','strip.1b':'Moroccan standards','strip.2a':'Encrypted data',
+    'strip.3a':'Mobile First','strip.3b':'Accessible anywhere','strip.4a':'WhatsApp built-in','strip.4b':'One-tap send',
+    'feat.label':'Features','feat.title':'Everything you need,<br/><em>nothing you don\'t.</em>',
+    'feat.sub':'A platform built for professionals who value their time and reputation.',
+    'feat.1.title':'Full automation','feat.1.desc':'Recurring invoices, scheduled reminders, deferred sends. Your billing runs with precision, even when you\'re away.','feat.1.tag':'Smart recurrence',
+    'feat.2.title':'Accurate Moroccan VAT','feat.2.desc':'Rates of 20%, 14%, 10% or 7% applied by activity. Instant calculation, DGI compliance guaranteed on every issue.','feat.2.tag':'Multi-rate',
+    'feat.3.title':'Analytics dashboard','feat.3.desc':'Clear view of revenue, outstanding balances and receivables. Instant cash flow reading, updated in real time.','feat.3.tag':'Real-time',
+    'feat.4.title':'Client management','feat.4.desc':'Structured directory with ICE, address and full history. Convert a quote to invoice in a single click.','feat.4.tag':'Quote → Invoice',
+    'feat.5.title':'Multi-channel delivery','feat.5.desc':'Send via Email or WhatsApp based on your client\'s preference. Payment link embedded in every send.','feat.5.tag':'Email · WhatsApp',
+    'feat.6.title':'Your branded documents','feat.6.desc':'Invoices generated with your visual identity — logo, typography, colours. A finish that reflects your standard of excellence.','feat.6.tag':'White-label',
+    'app.eyebrow':'Mobile Exclusive','app.title':'Step up to the<br/><em>next level.</em>',
+    'app.desc':'Download the app and instantly unlock 100 free invoices. An exclusive offer, reserved for mobile users.',
+    'app.web.label':'Web','app.mobile.label':'Mobile App',
+    'app.store.ios.sub':'Available on','app.store.android.sub':'Available on',
+    'app.pill':'100 Free','phone.label':'Total inc. VAT · MAD','phone.cta':'Send via WhatsApp',
+    'pricing.label':'Pricing','pricing.title':'Simple. <em>Transparent.</em> No surprises.','pricing.sub':'No commission on your invoices. No variable fees. Ever.',
+    'plan.1.name':'Essential','plan.1.period':'Free · No time limit','plan.1.f1':'5 invoices per month','plan.1.f2':'2 clients','plan.1.f3':'Standard PDF','plan.1.f4':'Email delivery','plan.1.f5':'WhatsApp delivery','plan.1.f6':'Recurring billing','plan.1.f7':'Accounting export','plan.1.cta':'Start for free',
+    'plan.2.name':'Professional','plan.2.badge':'Recommended','plan.2.period':'per month · annual commitment','plan.2.f1':'Unlimited invoices','plan.2.f2':'Unlimited clients','plan.2.f3':'Branded PDF','plan.2.f4':'Email & WhatsApp','plan.2.f5':'Recurring billing','plan.2.f6':'Automatic reminders','plan.2.f7':'Accounting export','plan.2.cta':'Start free trial',
+    'plan.3.name':'Enterprise','plan.3.period':'per month · annual commitment','plan.3.f1':'Everything in Professional','plan.3.f2':'Multi-user access (5)','plan.3.f3':'Full accounting export','plan.3.f4':'API access','plan.3.f5':'Advanced reporting','plan.3.f6':'Priority support','plan.3.f7':'Dedicated onboarding','plan.3.cta':'Contact our team',
+    'wl.count':'247 professionals already signed up','wl.title':'Ready to take back<br/><em>control?</em>',
+    'wl.sub':'Join the early access list. The first 100 sign-ups get three months free on the Professional plan.',
+    'wl.ph':'your@email.com','wl.btn':'Join →','wl.note':'No marketing emails. Unsubscribe instantly. Launch expected Q3 2025.',
+    'footer.copy':'© 2025 DigitalFacture.ma · Casablanca, Morocco','footer.privacy':'Privacy','footer.terms':'Terms of Service','footer.contact':'Contact',
+    'tlbl.light':'Light','tlbl.dark':'Dark'
+  }
+};
+
+let currentLang = 'fr';
+
+function t(key) {
+  return TRANSLATIONS[currentLang][key] || TRANSLATIONS['fr'][key] || key;
+}
+
+function applyTranslations(lang) {
+  currentLang = lang;
+  const html = document.documentElement;
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  html.setAttribute('data-lang', lang);
+
+  // Simple text
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  // HTML content (for <em> italic)
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    el.innerHTML = t(key);
+  });
+  // Placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    el.placeholder = t(key);
+  });
+  // Theme label
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.getElementById('tlbl').textContent = isDark ? t('tlbl.light') : t('tlbl.dark');
+
+  // Active lang btn
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim().toUpperCase() === lang.toUpperCase());
+  });
+}
+
+function setLang(lang) { applyTranslations(lang); }
+
+/* ── Theme ── */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('tlbl').textContent = isDark ? t('tlbl.dark') : t('tlbl.light');
+}
+
+/* ── Nav scroll ── */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+/* ── Reveal on scroll ── */
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 50); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ── Waitlist ── */
+function handleSubmit() {
+  const input = document.getElementById('emailInput');
+  if (!input.value.trim().includes('@')) {
+    input.style.outline = '1px solid rgba(192,57,43,0.5)';
+    setTimeout(() => input.style.outline = '', 1500); return;
+  }
+  const btn = document.querySelector('.wl-btn');
+  btn.textContent = '✓';
+  btn.style.background = '#1E8A4C';
+  input.value = ''; input.placeholder = currentLang === 'ar' ? 'سيتم التواصل معك قريباً.' : currentLang === 'en' ? 'You will be contacted shortly.' : 'Vous serez contacté prochainement.';
+}
+
+/* ── Smooth scroll ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+/* ── Init ── */
+applyTranslations('fr');
+</script>
+</body>
+</html>

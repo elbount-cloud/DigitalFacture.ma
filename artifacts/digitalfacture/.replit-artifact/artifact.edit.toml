@@ -1,0 +1,26 @@
+kind = "web"
+previewPath = "/"
+title = "DigitalFacture.ma"
+version = "1.0.0"
+id = "digitalfacture"
+
+[[services]]
+localPort = 8082
+name = "web"
+paths = ["/"]
+
+[services.env]
+PORT = "8082"
+BASE_PATH = "/"
+
+[services.development]
+run = "pnpm --filter @workspace/digitalfacture run dev"
+
+[services.production]
+serve = "static"
+
+[services.production.build]
+args = ["pnpm", "--filter", "@workspace/digitalfacture", "run", "build"]
+
+[services.production.build.env]
+NODE_ENV = "production"

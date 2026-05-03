@@ -8,9 +8,314 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
+});
+
+/**
+ * @summary Get current authenticated user
+ */
+export const GetCurrentAuthUserResponse = zod.object({
+  user: zod.union([
+    zod.object({
+      id: zod.string(),
+      email: zod.string().nullish(),
+      firstName: zod.string().nullish(),
+      lastName: zod.string().nullish(),
+      profileImageUrl: zod.string().nullish(),
+    }),
+    zod.null(),
+  ]),
+});
+
+/**
+ * @summary List user invoices
+ */
+export const ListInvoicesResponse = zod.object({
+  invoices: zod.array(
+    zod.object({
+      id: zod.number(),
+      invoiceNumber: zod.string(),
+      clientName: zod.string(),
+      clientEmail: zod.string().nullish(),
+      clientAddress: zod.string().nullish(),
+      clientIce: zod.string().nullish(),
+      clientIf: zod.string().nullish(),
+      status: zod.enum(["draft", "sent", "paid", "cancelled"]),
+      issueDate: zod.string(),
+      dueDate: zod.string().nullish(),
+      notes: zod.string().nullish(),
+      totalHt: zod.string(),
+      totalTva: zod.string(),
+      totalTtc: zod.string(),
+      createdAt: zod.string(),
+      items: zod.array(
+        zod.object({
+          id: zod.number().optional(),
+          description: zod.string(),
+          quantity: zod.string(),
+          unitPriceHt: zod.string(),
+          tvaRate: zod.string(),
+          totalHt: zod.string(),
+          totalTtc: zod.string(),
+        }),
+      ),
+    }),
+  ),
+});
+
+/**
+ * @summary Create a new invoice
+ */
+export const CreateInvoiceBody = zod.object({
+  clientName: zod.string(),
+  clientEmail: zod.string().nullish(),
+  clientAddress: zod.string().nullish(),
+  clientIce: zod.string().nullish(),
+  clientIf: zod.string().nullish(),
+  issueDate: zod.string(),
+  dueDate: zod.string().nullish(),
+  notes: zod.string().nullish(),
+  items: zod.array(
+    zod.object({
+      description: zod.string(),
+      quantity: zod.number(),
+      unitPriceHt: zod.number(),
+      tvaRate: zod.number(),
+    }),
+  ),
+});
+
+/**
+ * @summary Get a single invoice
+ */
+export const GetInvoiceParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetInvoiceResponse = zod.object({
+  invoice: zod.object({
+    id: zod.number(),
+    invoiceNumber: zod.string(),
+    clientName: zod.string(),
+    clientEmail: zod.string().nullish(),
+    clientAddress: zod.string().nullish(),
+    clientIce: zod.string().nullish(),
+    clientIf: zod.string().nullish(),
+    status: zod.enum(["draft", "sent", "paid", "cancelled"]),
+    issueDate: zod.string(),
+    dueDate: zod.string().nullish(),
+    notes: zod.string().nullish(),
+    totalHt: zod.string(),
+    totalTva: zod.string(),
+    totalTtc: zod.string(),
+    createdAt: zod.string(),
+    items: zod.array(
+      zod.object({
+        id: zod.number().optional(),
+        description: zod.string(),
+        quantity: zod.string(),
+        unitPriceHt: zod.string(),
+        tvaRate: zod.string(),
+        totalHt: zod.string(),
+        totalTtc: zod.string(),
+      }),
+    ),
+  }),
+});
+
+/**
+ * @summary Update an invoice
+ */
+export const UpdateInvoiceParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateInvoiceBody = zod.object({
+  clientName: zod.string().optional(),
+  clientEmail: zod.string().nullish(),
+  clientAddress: zod.string().nullish(),
+  clientIce: zod.string().nullish(),
+  clientIf: zod.string().nullish(),
+  status: zod.enum(["draft", "sent", "paid", "cancelled"]).optional(),
+  issueDate: zod.string().optional(),
+  dueDate: zod.string().nullish(),
+  notes: zod.string().nullish(),
+  items: zod
+    .array(
+      zod.object({
+        description: zod.string(),
+        quantity: zod.number(),
+        unitPriceHt: zod.number(),
+        tvaRate: zod.number(),
+      }),
+    )
+    .optional(),
+});
+
+export const UpdateInvoiceResponse = zod.object({
+  invoice: zod.object({
+    id: zod.number(),
+    invoiceNumber: zod.string(),
+    clientName: zod.string(),
+    clientEmail: zod.string().nullish(),
+    clientAddress: zod.string().nullish(),
+    clientIce: zod.string().nullish(),
+    clientIf: zod.string().nullish(),
+    status: zod.enum(["draft", "sent", "paid", "cancelled"]),
+    issueDate: zod.string(),
+    dueDate: zod.string().nullish(),
+    notes: zod.string().nullish(),
+    totalHt: zod.string(),
+    totalTva: zod.string(),
+    totalTtc: zod.string(),
+    createdAt: zod.string(),
+    items: zod.array(
+      zod.object({
+        id: zod.number().optional(),
+        description: zod.string(),
+        quantity: zod.string(),
+        unitPriceHt: zod.string(),
+        tvaRate: zod.string(),
+        totalHt: zod.string(),
+        totalTtc: zod.string(),
+      }),
+    ),
+  }),
+});
+
+/**
+ * @summary Delete an invoice
+ */
+export const DeleteInvoiceParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteInvoiceResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List daily tracker entries (last 30 days)
+ */
+export const ListTrackersResponse = zod.object({
+  trackers: zod.array(
+    zod.object({
+      id: zod.number(),
+      date: zod.string(),
+      revenueCollected: zod.string().nullish(),
+      invoicesSent: zod.number().nullish(),
+      clientsCalled: zod.number().nullish(),
+      tasksCompleted: zod.number().nullish(),
+      hoursWorked: zod.string().nullish(),
+      notes: zod.string().nullish(),
+    }),
+  ),
+});
+
+/**
+ * @summary Create or update a daily tracker entry
+ */
+export const UpsertTrackerBody = zod.object({
+  date: zod.string(),
+  revenueCollected: zod.number().nullish(),
+  invoicesSent: zod.number().nullish(),
+  clientsCalled: zod.number().nullish(),
+  tasksCompleted: zod.number().nullish(),
+  hoursWorked: zod.number().nullish(),
+  notes: zod.string().nullish(),
+});
+
+export const UpsertTrackerResponse = zod.object({
+  tracker: zod.union([
+    zod.object({
+      id: zod.number(),
+      date: zod.string(),
+      revenueCollected: zod.string().nullish(),
+      invoicesSent: zod.number().nullish(),
+      clientsCalled: zod.number().nullish(),
+      tasksCompleted: zod.number().nullish(),
+      hoursWorked: zod.string().nullish(),
+      notes: zod.string().nullish(),
+    }),
+    zod.null(),
+  ]),
+});
+
+/**
+ * @summary Get today's tracker entry
+ */
+export const GetTodayTrackerResponse = zod.object({
+  tracker: zod.union([
+    zod.object({
+      id: zod.number(),
+      date: zod.string(),
+      revenueCollected: zod.string().nullish(),
+      invoicesSent: zod.number().nullish(),
+      clientsCalled: zod.number().nullish(),
+      tasksCompleted: zod.number().nullish(),
+      hoursWorked: zod.string().nullish(),
+      notes: zod.string().nullish(),
+    }),
+    zod.null(),
+  ]),
+});
+
+/**
+ * @summary List recent check-ins
+ */
+export const ListCheckinsResponse = zod.object({
+  checkins: zod.array(
+    zod.object({
+      id: zod.number(),
+      date: zod.string(),
+      type: zod.enum(["morning", "evening"]),
+      mood: zod.number().nullish(),
+      morningGoals: zod.array(zod.string()).nullish(),
+      eveningReview: zod.string().nullish(),
+      goalsCompleted: zod.array(zod.boolean()).nullish(),
+      wins: zod.string().nullish(),
+      blockers: zod.string().nullish(),
+      tomorrowPriority: zod.string().nullish(),
+      createdAt: zod.string(),
+    }),
+  ),
+});
+
+/**
+ * @summary Create a check-in
+ */
+export const CreateCheckinBody = zod.object({
+  date: zod.string(),
+  type: zod.enum(["morning", "evening"]),
+  mood: zod.number().nullish(),
+  morningGoals: zod.array(zod.string()).nullish(),
+  eveningReview: zod.string().nullish(),
+  goalsCompleted: zod.array(zod.boolean()).nullish(),
+  wins: zod.string().nullish(),
+  blockers: zod.string().nullish(),
+  tomorrowPriority: zod.string().nullish(),
+});
+
+/**
+ * @summary Get today's check-ins
+ */
+export const GetTodayCheckinsResponse = zod.object({
+  checkins: zod.array(
+    zod.object({
+      id: zod.number(),
+      date: zod.string(),
+      type: zod.enum(["morning", "evening"]),
+      mood: zod.number().nullish(),
+      morningGoals: zod.array(zod.string()).nullish(),
+      eveningReview: zod.string().nullish(),
+      goalsCompleted: zod.array(zod.boolean()).nullish(),
+      wins: zod.string().nullish(),
+      blockers: zod.string().nullish(),
+      tomorrowPriority: zod.string().nullish(),
+      createdAt: zod.string(),
+    }),
+  ),
 });

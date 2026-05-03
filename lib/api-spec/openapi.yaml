@@ -10,13 +10,20 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: invoices
+    description: Invoice management
+  - name: trackers
+    description: Daily tracker entries
+  - name: checkins
+    description: Daily check-ins
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +31,223 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/user:
+    get:
+      operationId: getCurrentAuthUser
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Auth state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetCurrentAuthUserResponse"
+
+  /invoices:
+    get:
+      operationId: listInvoices
+      tags: [invoices]
+      summary: List user invoices
+      responses:
+        "200":
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvoiceListResponse"
+        "401":
+          description: Unauthorized
+    post:
+      operationId: createInvoice
+      tags: [invoices]
+      summary: Create a new invoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInvoiceBody"
+      responses:
+        "201":
+          description: Created invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvoiceResponse"
+        "401":
+          description: Unauthorized
+
+  /invoices/{id}:
+    get:
+      operationId: getInvoice
+      tags: [invoices]
+      summary: Get a single invoice
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvoiceResponse"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+    put:
+      operationId: updateInvoice
+      tags: [invoices]
+      summary: Update an invoice
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInvoiceBody"
+      responses:
+        "200":
+          description: Updated invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvoiceResponse"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteInvoice
+      tags: [invoices]
+      summary: Delete an invoice
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /trackers:
+    get:
+      operationId: listTrackers
+      tags: [trackers]
+      summary: List daily tracker entries (last 30 days)
+      responses:
+        "200":
+          description: Tracker list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackerListResponse"
+        "401":
+          description: Unauthorized
+    post:
+      operationId: upsertTracker
+      tags: [trackers]
+      summary: Create or update a daily tracker entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertTrackerBody"
+      responses:
+        "200":
+          description: Tracker entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackerResponse"
+        "401":
+          description: Unauthorized
+
+  /trackers/today:
+    get:
+      operationId: getTodayTracker
+      tags: [trackers]
+      summary: Get today's tracker entry
+      responses:
+        "200":
+          description: Today's tracker
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackerResponse"
+        "401":
+          description: Unauthorized
+
+  /checkins:
+    get:
+      operationId: listCheckins
+      tags: [checkins]
+      summary: List recent check-ins
+      responses:
+        "200":
+          description: Checkin list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckinListResponse"
+        "401":
+          description: Unauthorized
+    post:
+      operationId: createCheckin
+      tags: [checkins]
+      summary: Create a check-in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCheckinBody"
+      responses:
+        "201":
+          description: Created check-in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckinResponse"
+        "401":
+          description: Unauthorized
+
+  /checkins/today:
+    get:
+      operationId: getTodayCheckins
+      tags: [checkins]
+      summary: Get today's check-ins
+      responses:
+        "200":
+          description: Today's check-ins
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckinListResponse"
+        "401":
+          description: Unauthorized
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +255,387 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    AuthUser:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+          nullable: true
+        profileImageUrl:
+          type: string
+          nullable: true
+      required: [id]
+
+    GetCurrentAuthUserResponse:
+      type: object
+      properties:
+        user:
+          oneOf:
+            - $ref: "#/components/schemas/AuthUser"
+            - type: "null"
+      required: [user]
+
+    ExchangeMobileAuthorizationCodeBody:
+      type: object
+      properties:
+        code:
+          type: string
+        code_verifier:
+          type: string
+        redirect_uri:
+          type: string
+        state:
+          type: string
+        nonce:
+          type: string
+          nullable: true
+      required: [code, code_verifier, redirect_uri, state]
+
+    ExchangeMobileAuthorizationCodeResponse:
+      type: object
+      properties:
+        token:
+          type: string
+      required: [token]
+
+    LogoutMobileSessionResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required: [success]
+
+    InvoiceItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+        quantity:
+          type: string
+        unitPriceHt:
+          type: string
+        tvaRate:
+          type: string
+        totalHt:
+          type: string
+        totalTtc:
+          type: string
+      required: [description, quantity, unitPriceHt, tvaRate, totalHt, totalTtc]
+
+    Invoice:
+      type: object
+      properties:
+        id:
+          type: integer
+        invoiceNumber:
+          type: string
+        clientName:
+          type: string
+        clientEmail:
+          type: string
+          nullable: true
+        clientAddress:
+          type: string
+          nullable: true
+        clientIce:
+          type: string
+          nullable: true
+        clientIf:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, sent, paid, cancelled]
+        issueDate:
+          type: string
+        dueDate:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        totalHt:
+          type: string
+        totalTva:
+          type: string
+        totalTtc:
+          type: string
+        createdAt:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItem"
+      required: [id, invoiceNumber, clientName, status, issueDate, totalHt, totalTva, totalTtc, createdAt, items]
+
+    InvoiceItemInput:
+      type: object
+      properties:
+        description:
+          type: string
+        quantity:
+          type: number
+        unitPriceHt:
+          type: number
+        tvaRate:
+          type: number
+      required: [description, quantity, unitPriceHt, tvaRate]
+
+    CreateInvoiceBody:
+      type: object
+      properties:
+        clientName:
+          type: string
+        clientEmail:
+          type: string
+          nullable: true
+        clientAddress:
+          type: string
+          nullable: true
+        clientIce:
+          type: string
+          nullable: true
+        clientIf:
+          type: string
+          nullable: true
+        issueDate:
+          type: string
+        dueDate:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItemInput"
+      required: [clientName, issueDate, items]
+
+    UpdateInvoiceBody:
+      type: object
+      properties:
+        clientName:
+          type: string
+        clientEmail:
+          type: string
+          nullable: true
+        clientAddress:
+          type: string
+          nullable: true
+        clientIce:
+          type: string
+          nullable: true
+        clientIf:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [draft, sent, paid, cancelled]
+        issueDate:
+          type: string
+        dueDate:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItemInput"
+
+    InvoiceResponse:
+      type: object
+      properties:
+        invoice:
+          $ref: "#/components/schemas/Invoice"
+      required: [invoice]
+
+    InvoiceListResponse:
+      type: object
+      properties:
+        invoices:
+          type: array
+          items:
+            $ref: "#/components/schemas/Invoice"
+      required: [invoices]
+
+    DeleteResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required: [success]
+
+    DailyTracker:
+      type: object
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+        revenueCollected:
+          type: string
+          nullable: true
+        invoicesSent:
+          type: integer
+          nullable: true
+        clientsCalled:
+          type: integer
+          nullable: true
+        tasksCompleted:
+          type: integer
+          nullable: true
+        hoursWorked:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+      required: [id, date]
+
+    UpsertTrackerBody:
+      type: object
+      properties:
+        date:
+          type: string
+        revenueCollected:
+          type: number
+          nullable: true
+        invoicesSent:
+          type: integer
+          nullable: true
+        clientsCalled:
+          type: integer
+          nullable: true
+        tasksCompleted:
+          type: integer
+          nullable: true
+        hoursWorked:
+          type: number
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+      required: [date]
+
+    TrackerResponse:
+      type: object
+      properties:
+        tracker:
+          oneOf:
+            - $ref: "#/components/schemas/DailyTracker"
+            - type: "null"
+      required: [tracker]
+
+    TrackerListResponse:
+      type: object
+      properties:
+        trackers:
+          type: array
+          items:
+            $ref: "#/components/schemas/DailyTracker"
+      required: [trackers]
+
+    DailyCheckin:
+      type: object
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+        type:
+          type: string
+          enum: [morning, evening]
+        mood:
+          type: integer
+          nullable: true
+        morningGoals:
+          type: array
+          items:
+            type: string
+          nullable: true
+        eveningReview:
+          type: string
+          nullable: true
+        goalsCompleted:
+          type: array
+          items:
+            type: boolean
+          nullable: true
+        wins:
+          type: string
+          nullable: true
+        blockers:
+          type: string
+          nullable: true
+        tomorrowPriority:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required: [id, date, type, createdAt]
+
+    CreateCheckinBody:
+      type: object
+      properties:
+        date:
+          type: string
+        type:
+          type: string
+          enum: [morning, evening]
+        mood:
+          type: integer
+          nullable: true
+        morningGoals:
+          type: array
+          items:
+            type: string
+          nullable: true
+        eveningReview:
+          type: string
+          nullable: true
+        goalsCompleted:
+          type: array
+          items:
+            type: boolean
+          nullable: true
+        wins:
+          type: string
+          nullable: true
+        blockers:
+          type: string
+          nullable: true
+        tomorrowPriority:
+          type: string
+          nullable: true
+      required: [date, type]
+
+    CheckinResponse:
+      type: object
+      properties:
+        checkin:
+          $ref: "#/components/schemas/DailyCheckin"
+      required: [checkin]
+
+    CheckinListResponse:
+      type: object
+      properties:
+        checkins:
+          type: array
+          items:
+            $ref: "#/components/schemas/DailyCheckin"
+      required: [checkins]
