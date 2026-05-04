@@ -1,6 +1,6 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { db, invoicesTable, invoiceItemsTable } from "@workspace/db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, inArray } from "drizzle-orm";
 
 const router: IRouter = Router();
 
@@ -44,14 +44,10 @@ router.get("/invoices", async (req: Request, res: Response) => {
     .where(eq(invoicesTable.userId, userId))
     .orderBy(desc(invoicesTable.createdAt));
 
-  const items = await db
-    .select()
-    .from(invoiceItemsTable)
-    .where(
-      invoices.length > 0
-        ? eq(invoiceItemsTable.invoiceId, invoicesTable.id)
-        : eq(invoiceItemsTable.invoiceId, -1),
-    );
+  const invoiceIds = invoices.map(i => i.id);
+  const items = invoiceIds.length > 0
+    ? await db.select().from(invoiceItemsTable).where(inArray(invoiceItemsTable.invoiceId, invoiceIds))
+    : [];
 
   const invoicesWithItems = invoices.map((inv) => ({
     ...inv,

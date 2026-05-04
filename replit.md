@@ -12,14 +12,19 @@ Moroccan SaaS platform for digital invoicing, built as a luxury dark-navy/gold R
 - **Replit Auth** (OIDC/PKCE) — login, session management, user profile
 - **Pro Invoice Creator** — create/edit invoices with TVA (0/7/10/14/20%), ICE, IF, client info, line items, totals
 - **Daily Tracker** — log revenue collected, invoices sent, clients called, tasks, hours worked
-- **Daily Check-in** — morning goals + mood + evening review, wins, blockers, tomorrow priority
 - **Dashboard** — stats overview, quick actions, recent invoices
 
 ### Design Tokens
 - `--brand-gold: #C8A96E` (Moroccan gold)
-- `--brand-navy: #0A1628` (dark navy)
-- `--brand-navy-mid: #1A2E4A`
-- Fonts: Cormorant Garamond (serif, headings), DM Sans (sans, body), Noto Sans Arabic (RTL)
+- `--bg: #272757` (Deep Violet, dark mode)
+- `--bg: #BDDDFC` (Colder Cyan, light mode)
+- Fonts: Cormorant Garamond (serif, headings), DM Sans (sans, body), Inter (UI/mono)
+- Theme: dark/light toggle, persisted in localStorage, applied via `data-theme` on `<html>`
+
+### Theme System
+- `src/contexts/ThemeContext.tsx` — React context + localStorage persistence
+- CSS variables in `src/index.css` scoped to `:root` (dark) and `[data-theme="light"]`
+- Smooth transitions on background-color, border-color, color, box-shadow (0.25s ease)
 
 ## Stack
 

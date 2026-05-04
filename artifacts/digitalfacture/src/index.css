@@ -1,70 +1,130 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
-:root {
-  --brand-gold:        #C8A96E;
-  --brand-gold-light:  #E2C992;
-  --brand-gold-pale:   #F0E4C8;
-  --brand-navy:        #0A1628;
-  --brand-navy-mid:    #1A2E4A;
-  --brand-navy-light:  #243D5C;
+/* ─── Dark Theme (default) ─── */
+:root,
+[data-theme="dark"] {
+  --brand-gold:       #C8A96E;
+  --brand-gold-light: #E2C992;
+  --brand-gold-pale:  rgba(200,169,110,0.15);
 
-  --serif:  'Cormorant Garamond', Georgia, serif;
-  --sans:   'DM Sans', system-ui, sans-serif;
-  --ui:     'Inter', 'DM Sans', system-ui, sans-serif;
+  --bg:            #272757;
+  --bg-mid:        #1E1E4A;
+  --surface:       #1C1C42;
+  --surface-2:     #21214E;
 
-  --bg:            #0A1628;
-  --bg-mid:        #1A2E4A;
-  --surface:       #111E30;
   --border:        rgba(200,169,110,0.13);
-  --border-strong: rgba(200,169,110,0.30);
-  --text-1:        rgba(245,243,239,0.92);
-  --text-2:        rgba(245,243,239,0.50);
-  --text-3:        rgba(245,243,239,0.26);
-  --grid-line:     rgba(200,169,110,0.032);
-  --ok:            #1E8A4C;
-  --nav-bg:        rgba(10,22,40,0.93);
+  --border-strong: rgba(200,169,110,0.32);
+
+  --text-1:  rgba(245,243,239,0.93);
+  --text-2:  rgba(245,243,239,0.54);
+  --text-3:  rgba(245,243,239,0.28);
+
+  --input-bg: rgba(14,14,40,0.55);
+  --ok:       #2ECC71;
+  --danger:   rgba(220,60,60,0.70);
+
+  --shadow-card: 0 4px 32px rgba(0,0,0,0.35);
+  --nav-bg:      rgba(28,28,66,0.94);
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+  --ui:    'Inter', 'DM Sans', system-ui, sans-serif;
 }
+
+/* ─── Light Theme ─── */
+[data-theme="light"] {
+  --brand-gold:       #A67C3A;
+  --brand-gold-light: #B8941A;
+  --brand-gold-pale:  rgba(166,124,58,0.10);
+
+  --bg:            #BDDDFC;
+  --bg-mid:        #D2EAFF;
+  --surface:       #FFFFFF;
+  --surface-2:     #EBF5FF;
+
+  --border:        rgba(27,35,80,0.11);
+  --border-strong: rgba(27,35,80,0.25);
+
+  --text-1:  rgba(18,18,60,0.90);
+  --text-2:  rgba(18,18,60,0.54);
+  --text-3:  rgba(18,18,60,0.32);
+
+  --input-bg: rgba(255,255,255,0.80);
+  --ok:       #16A34A;
+  --danger:   rgba(185,28,28,0.70);
+
+  --shadow-card: 0 2px 20px rgba(39,39,87,0.10);
+  --nav-bg:      rgba(189,221,252,0.94);
+}
+
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: var(--sans);
+  font-family: 'DM Sans', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text-1);
   overflow-x: hidden;
   line-height: 1.6;
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* Animations */
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(1.4); }
+/* Smooth theme transitions on key elements */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+/* Override for animations that shouldn't transition */
+.no-transition, .no-transition * {
+  transition: none !important;
+}
+
+/* ─── Animations ─── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.4); }
+}
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
 }
 
-.animate-fadeup  { animation: fadeUp 0.8s ease both; }
-.pulse-dot       { animation: pulse 2.5s infinite; }
-.animate-spin    { animation: spin 1s linear infinite; }
+.animate-fadeup { animation: fadeUp 0.8s ease both; }
+.animate-spin   { animation: spin 1s linear infinite; }
+.pulse-dot      { animation: pulse 2.5s infinite; }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
-
+/* ─── Reveal scroll animation ─── */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease !important;
 }
 .reveal.visible {
   opacity: 1;
   transform: none;
 }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+/* ─── Input focus ring ─── */
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 0;
+}
+
+/* ─── Tabular numbers ─── */
+.tabular { font-variant-numeric: tabular-nums; }

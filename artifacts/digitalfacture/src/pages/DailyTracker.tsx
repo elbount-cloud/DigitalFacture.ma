@@ -2,22 +2,26 @@ import React, { useEffect, useState } from "react";
 import AppLayout from "@/components/AppLayout";
 import { trackersApi, type DailyTracker } from "@/lib/api";
 
-const gold = "#C8A96E";
-
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 24 }}>
-      <label style={{ display: "block", fontSize: 11, color: "rgba(245,243,239,0.40)", letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "var(--sans)", marginBottom: 8 }}>{label}</label>
-      {hint && <p style={{ fontSize: 12, color: "rgba(245,243,239,0.25)", marginBottom: 8, fontFamily: "var(--sans)" }}>{hint}</p>}
+      <label style={{ display: "block", fontSize: 11, color: "var(--text-3)", letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "var(--sans)", marginBottom: 8 }}>{label}</label>
+      {hint && <p style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 8, fontFamily: "var(--sans)" }}>{hint}</p>}
       {children}
     </div>
   );
 }
 
 const inputStyle: React.CSSProperties = {
-  width: "100%", background: "rgba(10,22,40,0.6)", border: "1px solid var(--border)",
-  borderRadius: 4, padding: "11px 14px", color: "var(--text-1)", fontSize: 14,
-  fontFamily: "var(--sans)", outline: "none", transition: "border-color 0.2s",
+  width: "100%",
+  background: "var(--input-bg)",
+  border: "1px solid var(--border)",
+  borderRadius: 6,
+  padding: "11px 14px",
+  color: "var(--text-1)",
+  fontSize: 14,
+  fontFamily: "var(--sans)",
+  outline: "none",
 };
 
 export default function DailyTrackerPage() {
@@ -68,7 +72,7 @@ export default function DailyTrackerPage() {
       setTracker(d.tracker);
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
-    } catch (e) {
+    } catch {
       alert("Erreur lors de la sauvegarde.");
     } finally {
       setSaving(false);
@@ -79,10 +83,10 @@ export default function DailyTrackerPage() {
 
   return (
     <AppLayout>
-      <div style={{ maxWidth: 680 }}>
-        <div style={{ marginBottom: 40 }}>
-          <p style={{ fontSize: 11, color: gold, letterSpacing: "0.12em", textTransform: "uppercase", fontFamily: "var(--sans)", marginBottom: 8 }}>{todayLabel}</p>
-          <h1 style={{ fontFamily: "var(--serif)", fontSize: 36, fontWeight: 500, color: "var(--text-1)" }}>Suivi quotidien</h1>
+      <div style={{ maxWidth: 700 }}>
+        <div style={{ marginBottom: 36 }}>
+          <p style={{ fontSize: 11, color: "var(--brand-gold)", letterSpacing: "0.12em", textTransform: "uppercase", fontFamily: "var(--sans)", marginBottom: 8 }}>{todayLabel}</p>
+          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(28px, 5vw, 38px)", fontWeight: 500, color: "var(--text-1)" }}>Suivi quotidien</h1>
           <p style={{ color: "var(--text-3)", fontSize: 13, fontFamily: "var(--sans)", marginTop: 4 }}>
             {tracker ? "Mise à jour de votre suivi d'aujourd'hui" : "Enregistrez votre activité de la journée"}
           </p>
@@ -91,8 +95,8 @@ export default function DailyTrackerPage() {
         {loading ? (
           <p style={{ color: "var(--text-3)", fontFamily: "var(--sans)", fontSize: 13 }}>Chargement…</p>
         ) : (
-          <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, padding: "36px 32px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 24px" }}>
+          <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "32px 28px", boxShadow: "var(--shadow-card)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0 24px" }}>
               <Field label="Revenus collectés (MAD)" hint="Total encaissé aujourd'hui">
                 <input
                   type="number" step="0.01" placeholder="0.00"
@@ -155,16 +159,17 @@ export default function DailyTrackerPage() {
               <button
                 onClick={save} disabled={saving}
                 style={{
-                  background: gold, color: "#0A1628", border: "none",
-                  padding: "12px 32px", borderRadius: 4, fontSize: 13, fontWeight: 500,
-                  letterSpacing: "0.08em", textTransform: "uppercase", cursor: saving ? "not-allowed" : "pointer",
+                  background: "var(--brand-gold)", color: "var(--bg)", border: "none",
+                  padding: "12px 32px", borderRadius: 7, fontSize: 13, fontWeight: 600,
+                  letterSpacing: "0.08em", textTransform: "uppercase",
+                  cursor: saving ? "not-allowed" : "pointer",
                   fontFamily: "var(--sans)", opacity: saving ? 0.7 : 1,
                 }}
               >
                 {saving ? "Sauvegarde…" : tracker ? "Mettre à jour" : "Enregistrer"}
               </button>
               {saved && (
-                <span style={{ color: "#1E8A4C", fontSize: 13, fontFamily: "var(--sans)" }}>✓ Sauvegardé</span>
+                <span style={{ color: "var(--ok)", fontSize: 13, fontFamily: "var(--sans)" }}>✓ Sauvegardé</span>
               )}
             </div>
           </div>

@@ -1,9 +1,10 @@
+import React from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import LandingPage from "@/pages/Landing";
 import DashboardPage from "@/pages/Dashboard";
 import DailyTrackerPage from "@/pages/DailyTracker";
-import DailyCheckinPage from "@/pages/DailyCheckin";
 import InvoicesPage from "@/pages/Invoices";
 import InvoiceCreatorPage from "@/pages/InvoiceCreator";
 
@@ -15,7 +16,7 @@ function Spinner() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg)" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
-        <div style={{ width: 32, height: 32, border: "2px solid var(--border-strong)", borderTopColor: "var(--brand-gold)", borderRadius: "50%", animation: "spin 1s linear infinite" }} />
+        <div className="animate-spin" style={{ width: 32, height: 32, border: "2px solid var(--border-strong)", borderTopColor: "var(--brand-gold)", borderRadius: "50%" }} />
         <p style={{ color: "var(--text-3)", fontFamily: "var(--sans)", fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>Chargement…</p>
       </div>
     </div>
@@ -23,7 +24,7 @@ function Spinner() {
 }
 
 function useAuth() {
-  const [state, setState] = React.useState<{ loading: boolean; user: Record<string,unknown> | null }>({ loading: true, user: null });
+  const [state, setState] = React.useState<{ loading: boolean; user: Record<string, unknown> | null }>({ loading: true, user: null });
   React.useEffect(() => {
     fetch("/api/auth/user", { credentials: "include" })
       .then(r => r.ok ? r.json() : null)
@@ -43,8 +44,6 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-import React from "react";
-
 function AppRouter() {
   return (
     <Switch>
@@ -54,9 +53,6 @@ function AppRouter() {
       </Route>
       <Route path="/tracker">
         <AuthGuard><DailyTrackerPage /></AuthGuard>
-      </Route>
-      <Route path="/checkin">
-        <AuthGuard><DailyCheckinPage /></AuthGuard>
       </Route>
       <Route path="/invoices">
         <AuthGuard><InvoicesPage /></AuthGuard>
@@ -73,10 +69,12 @@ function AppRouter() {
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <WouterRouter base={import.meta.env.BASE_URL?.replace(/\/$/, "") || ""}>
-        <AppRouter />
-      </WouterRouter>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <WouterRouter base={import.meta.env.BASE_URL?.replace(/\/$/, "") || ""}>
+          <AppRouter />
+        </WouterRouter>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
