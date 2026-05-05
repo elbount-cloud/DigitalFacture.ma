@@ -1,0 +1,26 @@
+Role: Expert Senior UI/UX Developer and Frontend Engineer.
+
+Objective: Correct urgent mobile responsiveness errors, streamline theme controls, and improve the authentication UX for DigitalFacture.ma based on specific visual issues.
+
+Instructions: Execute these precise changes to the layout and functionality immediately.
+
+1. Header & Navigation Refinement (Visual Bug Fix)
+The Landing Page Header (Ref: image_1.png): On mobile view, the "Connexion" and "Commencer" buttons are too large, consuming the screen width and breaking the layout. Redesign this top bar to be "Phone Friendly." Keep the buttons, but reduce their padding and font size significantly so they are compact and align horizontally next to the logo without looking like giant blocks.
+
+The Dashboard Menu (Ref: image_2.png): The left menu (Tableau de bord, Suivi quotidien, Factures, etc.) is persistent and is blocking the screen. This is a critical usability error. This menu MUST be hidden by default on mobile. It must only appear as a "Slide-out Drawer" when the user clicks the Hamburger Menu icon at the top. When the drawer opens, it must not block or stay "always showing."
+
+2. Theme Control Streamlining
+Consolidate Toggles: Remove the theme toggle icon seen at the bottom left of the sidebar (Ref: image_2.png) and any other locations. There must be only one single icon for Light/Dark mode, located exclusively in the main top-right menu bar. Clean up all other instances to simplify the UI.
+
+3. Authentication UX Improvement (Logout)
+Broken White Screen: When clicking "Se déconnecter" (Log out), the user is currently stuck on an annoying blank white screen. We must remove this white screen.
+
+Implement a Loading Screen: As the disconnect API calls are processing, implement a "Charging" or "Disconnecting" screen using the custom website colors: Deep Violet (#272757) and Gold (#C8A96E). This creates a polished, custom experience rather than a broken page load.
+
+4. Freemium Plan Adjustment
+Update Pricing Tier: In the pricing component (Freemium/Pack Gratuit tier), change the description from "Jusqu'à 3 factures par mois" (or whatever the limit was set to previously) to: "Jusqu'à 49 factures par mois."
+
+Execution Note for the Agent:
+Prioritize the "Dashboard Menu" hidden drawer functionality above everything else; the app is currently unusable on mobile because of this blocking menu.
+
+Do not change the colors;

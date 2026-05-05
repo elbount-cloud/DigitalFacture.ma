@@ -33,7 +33,7 @@ const PLANS = [
     price: "0",
     period: "DH / mois",
     features: [
-      "Jusqu'à 3 factures par mois",
+      "Jusqu'à 49 factures par mois",
       "Gestion des clients",
       "Export PDF basique",
       "Support par email",
@@ -109,8 +109,8 @@ function ThemeToggleBtn() {
       style={{
         background: "var(--brand-gold-pale)",
         border: "1px solid var(--border-strong)",
-        color: "var(--brand-gold)", borderRadius: 8,
-        width: 36, height: 36, cursor: "pointer", fontSize: 16,
+        color: "var(--brand-gold)", borderRadius: 7,
+        width: 32, height: 32, cursor: "pointer", fontSize: 14,
         display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
       }}
     >
@@ -132,28 +132,52 @@ export default function Landing() {
         background: "var(--nav-bg)", backdropFilter: "blur(14px)",
         borderBottom: "1px solid var(--border)",
         display: "flex", alignItems: "center", justifyContent: "space-between",
-        padding: "0 clamp(16px, 4vw, 48px)", height: 60,
+        padding: "0 clamp(12px, 3vw, 48px)", height: 54,
       }}>
-        <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 21, fontWeight: 600, color: "var(--brand-gold)", letterSpacing: "0.04em" }}>
-          DigitalFacture<span style={{ opacity: 0.4, fontSize: 14 }}>.ma</span>
+        {/* Logo — truncated on tiny screens */}
+        <span style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: "clamp(16px, 4vw, 21px)", fontWeight: 600,
+          color: "var(--brand-gold)", letterSpacing: "0.04em",
+          whiteSpace: "nowrap", flexShrink: 0,
+        }}>
+          DigitalFacture<span style={{ opacity: 0.4, fontSize: "clamp(11px, 2.5vw, 14px)" }}>.ma</span>
         </span>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <a href="#fonctionnalites" style={{ color: "var(--text-2)", fontSize: 13, textDecoration: "none", letterSpacing: "0.04em", display: "none" }} className="sm:block">Fonctionnalités</a>
-          <a href="#tarifs" style={{ color: "var(--text-2)", fontSize: 13, textDecoration: "none", letterSpacing: "0.04em", display: "none" }} className="sm:block">Tarifs</a>
+        {/* Right cluster — stays compact on mobile */}
+        <div style={{ display: "flex", alignItems: "center", gap: "clamp(5px, 1.5vw, 12px)", flexShrink: 0 }}>
+          {/* Desktop-only nav links */}
+          <a href="#fonctionnalites" style={{ color: "var(--text-2)", fontSize: 13, textDecoration: "none", letterSpacing: "0.04em", display: "none" }} className="lg:block">Fonctionnalités</a>
+          <a href="#tarifs" style={{ color: "var(--text-2)", fontSize: 13, textDecoration: "none", letterSpacing: "0.04em", display: "none" }} className="lg:block">Tarifs</a>
+
+          {/* Single theme toggle */}
           <ThemeToggleBtn />
+
+          {/* Connexion — icon on mobile, text on tablet+ */}
           <a href="/api/login" style={{
-            background: "transparent", border: "1px solid var(--border-strong)",
-            color: "var(--brand-gold)", padding: "7px 18px", borderRadius: 6,
-            fontSize: 13, textDecoration: "none", letterSpacing: "0.06em",
+            background: "transparent",
+            border: "1px solid var(--border-strong)",
+            color: "var(--brand-gold)",
+            padding: "clamp(5px, 1vw, 7px) clamp(8px, 2vw, 16px)",
+            borderRadius: 6,
+            fontSize: "clamp(11px, 2vw, 13px)",
+            textDecoration: "none", letterSpacing: "0.05em",
             fontFamily: "'DM Sans', system-ui, sans-serif",
+            whiteSpace: "nowrap",
           }}>Connexion</a>
+
+          {/* Commencer CTA */}
           <Link href="/dashboard">
             <span style={{
-              background: "var(--brand-gold)", color: isDark ? "#1a1a3c" : "#fff",
-              padding: "8px 20px", borderRadius: 6, fontSize: 13,
-              fontWeight: 600, letterSpacing: "0.06em", cursor: "pointer",
+              display: "inline-block",
+              background: "var(--brand-gold)",
+              color: isDark ? "#0D1B2A" : "#fff",
+              padding: "clamp(5px, 1vw, 8px) clamp(10px, 2vw, 18px)",
+              borderRadius: 6,
+              fontSize: "clamp(11px, 2vw, 13px)",
+              fontWeight: 600, letterSpacing: "0.05em", cursor: "pointer",
               fontFamily: "'DM Sans', system-ui, sans-serif",
+              whiteSpace: "nowrap",
             }}>Commencer</span>
           </Link>
         </div>
